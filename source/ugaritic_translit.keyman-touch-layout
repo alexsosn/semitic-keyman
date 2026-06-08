@@ -1,8 +1,8 @@
 {
   "phone": {
     "displayUnderlying": false,
-    "fontsize": "1.15em",
-    "font": "Calibri",
+    "fontsize": "1.25em",
+    "font": "Calibri, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif",
     "layer": [
       {
         "id": "default",
@@ -93,7 +93,7 @@
                 "sk": [
                   {
                     "text": "p̄",
-                    "id": "T_0070_0304"
+                    "id": "U_E107"
                   }
                 ]
               }
@@ -166,7 +166,7 @@
                   },
                   {
                     "text": "ḡ",
-                    "id": "T_0067_0304"
+                    "id": "U_E105"
                   }
                 ]
               },
@@ -196,7 +196,7 @@
                 "sk": [
                   {
                     "text": "ḵ",
-                    "id": "T_006B_0331"
+                    "id": "U_E106"
                   }
                 ]
               },
@@ -205,10 +205,23 @@
                 "text": "l"
               },
               {
-                "id": "T_default_2_spacer",
-                "text": "",
-                "width": 10,
-                "sp": 10
+                "id": "U_0294",
+                "text": "ʔ",
+                "hint": "",
+                "sk": [
+                  {
+                    "text": "ʾ",
+                    "id": "U_02BE"
+                  },
+                  {
+                    "text": "ˀ",
+                    "id": "U_02C0"
+                  },
+                  {
+                    "text": "'",
+                    "id": "U_0027"
+                  }
+                ]
               }
             ]
           },
@@ -252,7 +265,7 @@
                 "sk": [
                   {
                     "text": "ḇ",
-                    "id": "T_0062_0331"
+                    "id": "U_E104"
                   }
                 ]
               },
@@ -263,25 +276,6 @@
               {
                 "id": "K_M",
                 "text": "m"
-              },
-              {
-                "id": "U_0294",
-                "text": "ʔ",
-                "hint": "",
-                "sk": [
-                  {
-                    "text": "ʾ",
-                    "id": "U_02BE"
-                  },
-                  {
-                    "text": "ˀ",
-                    "id": "U_02C0"
-                  },
-                  {
-                    "text": "'",
-                    "id": "U_0027"
-                  }
-                ]
               },
               {
                 "id": "U_0295",
@@ -416,7 +410,7 @@
                 "sk": [
                   {
                     "text": "P̄",
-                    "id": "T_0050_0304"
+                    "id": "U_E103"
                   }
                 ]
               }
@@ -487,7 +481,7 @@
                   },
                   {
                     "text": "Ḡ",
-                    "id": "T_0047_0304"
+                    "id": "U_E101"
                   }
                 ]
               },
@@ -520,7 +514,7 @@
                 "sk": [
                   {
                     "text": "Ḵ",
-                    "id": "T_004B_0331"
+                    "id": "U_E102"
                   }
                 ]
               },
@@ -530,10 +524,9 @@
                 "layer": "default"
               },
               {
-                "id": "T_shift_2_spacer",
-                "text": "",
-                "width": 10,
-                "sp": 10
+                "id": "U_0294",
+                "text": "ʔ",
+                "layer": "default"
               }
             ]
           },
@@ -582,7 +575,7 @@
                 "sk": [
                   {
                     "text": "Ḇ",
-                    "id": "T_0042_0331"
+                    "id": "U_E100"
                   }
                 ]
               },
@@ -594,11 +587,6 @@
               {
                 "id": "U_004D",
                 "text": "M",
-                "layer": "default"
-              },
-              {
-                "id": "U_0294",
-                "text": "ʔ",
                 "layer": "default"
               },
               {
@@ -961,9 +949,16 @@
             "id": 3,
             "key": [
               {
+                "id": "K_SYMBOLS",
+                "text": "ABC",
+                "width": 140,
+                "sp": 1,
+                "nextlayer": "default"
+              },
+              {
                 "id": "K_LCONTROL",
                 "text": "123",
-                "width": 180,
+                "width": 140,
                 "sp": 1,
                 "nextlayer": "numeric"
               },
@@ -976,7 +971,7 @@
               {
                 "id": "K_SPACE",
                 "text": "",
-                "width": 440
+                "width": 360
               },
               {
                 "id": "K_ENTER",
@@ -992,8 +987,8 @@
   },
   "tablet": {
     "displayUnderlying": false,
-    "fontsize": "1.2em",
-    "font": "Calibri",
+    "fontsize": "1.3em",
+    "font": "Calibri, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif",
     "layer": [
       {
         "id": "default",
@@ -1084,7 +1079,7 @@
                 "sk": [
                   {
                     "text": "p̄",
-                    "id": "T_0070_0304"
+                    "id": "U_E107"
                   }
                 ]
               }
@@ -1157,7 +1152,7 @@
                   },
                   {
                     "text": "ḡ",
-                    "id": "T_0067_0304"
+                    "id": "U_E105"
                   }
                 ]
               },
@@ -1187,7 +1182,7 @@
                 "sk": [
                   {
                     "text": "ḵ",
-                    "id": "T_006B_0331"
+                    "id": "U_E106"
                   }
                 ]
               },
@@ -1196,10 +1191,23 @@
                 "text": "l"
               },
               {
-                "id": "T_default_2_spacer",
-                "text": "",
-                "width": 10,
-                "sp": 10
+                "id": "U_0294",
+                "text": "ʔ",
+                "hint": "",
+                "sk": [
+                  {
+                    "text": "ʾ",
+                    "id": "U_02BE"
+                  },
+                  {
+                    "text": "ˀ",
+                    "id": "U_02C0"
+                  },
+                  {
+                    "text": "'",
+                    "id": "U_0027"
+                  }
+                ]
               }
             ]
           },
@@ -1243,7 +1251,7 @@
                 "sk": [
                   {
                     "text": "ḇ",
-                    "id": "T_0062_0331"
+                    "id": "U_E104"
                   }
                 ]
               },
@@ -1254,25 +1262,6 @@
               {
                 "id": "K_M",
                 "text": "m"
-              },
-              {
-                "id": "U_0294",
-                "text": "ʔ",
-                "hint": "",
-                "sk": [
-                  {
-                    "text": "ʾ",
-                    "id": "U_02BE"
-                  },
-                  {
-                    "text": "ˀ",
-                    "id": "U_02C0"
-                  },
-                  {
-                    "text": "'",
-                    "id": "U_0027"
-                  }
-                ]
               },
               {
                 "id": "U_0295",
@@ -1407,7 +1396,7 @@
                 "sk": [
                   {
                     "text": "P̄",
-                    "id": "T_0050_0304"
+                    "id": "U_E103"
                   }
                 ]
               }
@@ -1478,7 +1467,7 @@
                   },
                   {
                     "text": "Ḡ",
-                    "id": "T_0047_0304"
+                    "id": "U_E101"
                   }
                 ]
               },
@@ -1511,7 +1500,7 @@
                 "sk": [
                   {
                     "text": "Ḵ",
-                    "id": "T_004B_0331"
+                    "id": "U_E102"
                   }
                 ]
               },
@@ -1521,10 +1510,9 @@
                 "layer": "default"
               },
               {
-                "id": "T_shift_2_spacer",
-                "text": "",
-                "width": 10,
-                "sp": 10
+                "id": "U_0294",
+                "text": "ʔ",
+                "layer": "default"
               }
             ]
           },
@@ -1573,7 +1561,7 @@
                 "sk": [
                   {
                     "text": "Ḇ",
-                    "id": "T_0042_0331"
+                    "id": "U_E100"
                   }
                 ]
               },
@@ -1585,11 +1573,6 @@
               {
                 "id": "U_004D",
                 "text": "M",
-                "layer": "default"
-              },
-              {
-                "id": "U_0294",
-                "text": "ʔ",
                 "layer": "default"
               },
               {
@@ -1952,9 +1935,16 @@
             "id": 3,
             "key": [
               {
+                "id": "K_SYMBOLS",
+                "text": "ABC",
+                "width": 140,
+                "sp": 1,
+                "nextlayer": "default"
+              },
+              {
                 "id": "K_LCONTROL",
                 "text": "123",
-                "width": 180,
+                "width": 140,
                 "sp": 1,
                 "nextlayer": "numeric"
               },
@@ -1967,7 +1957,7 @@
               {
                 "id": "K_SPACE",
                 "text": "",
-                "width": 440
+                "width": 360
               },
               {
                 "id": "K_ENTER",

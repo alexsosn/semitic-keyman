@@ -9,16 +9,16 @@
     <FollowKeyboardVersion/>
   </Options>
   <Info>
-    <Name URL="">CUC Transliteration</Name>
+    <Name URL="">Ugaritic Transliteration Keyboard</Name>
     <Copyright URL="">MIT</Copyright>
-    <Author URL="">CUC project</Author>
+    <Author URL="">Ugaritic transliteration project</Author>
     <Version URL="">1.0.0</Version>
-    <Description URL="">ASCII keyboard with long-press access to Ugaritic transliteration and editorial characters used in CUC review.</Description>
+    <Description URL="">ASCII keyboard with long-press access to Ugaritic transliteration and editorial characters.</Description>
   </Info>
   <Files>
     <File>
-      <Name>../build/cuc_translit.js</Name>
-      <Description>Keyboard CUC Transliteration</Description>
+      <Name>../build/ugaritic_translit.js</Name>
+      <Description>Keyboard Ugaritic Transliteration Keyboard</Description>
       <CopyLocation>0</CopyLocation>
       <FileType>.js</FileType>
     </File>
@@ -37,7 +37,7 @@
   </Files>
   <Keyboards>
     <Keyboard>
-      <ID>cuc_translit</ID>
+      <ID>ugaritic_translit</ID>
       <Languages>
         <Language ID="en">English</Language>
       </Languages>

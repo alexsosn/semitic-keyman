@@ -1,11 +1,11 @@
 # semitic-keyman
 
-Keyman keyboard source for Semitic transliteration, currently packaged as **CUC Transliteration** for iOS/Android/Web touch keyboards.
+Keyman keyboard source for the **Ugaritic Transliteration Keyboard** package for iOS/Android/Web touch keyboards.
 
 The installable iOS package is:
 
 ```text
-build/cuc_translit.kmp
+build/ugaritic_translit.kmp
 ```
 
 ## Build
@@ -30,6 +30,6 @@ Install it on iPhone by opening the `.kmp` file with the Keyman app, or from Key
 - Shift layer: capital ASCII letters; shifted `.` outputs `>`.
 - Long-press: transliteration characters, including capital variants from shifted base letters and `ḇ ḡ ḵ p̄` plus `Ḇ Ḡ Ḵ P̄`.
 - `123`: ASCII numbers, punctuation, and editorial brackets `⸢` / `⸣`.
-- `diac`: combining marks.
+- `diac`: combining marks, with an `ABC` key to return to the main layer.
 
-The layout requests Calibri as its display font. Combining-mark keys display a dotted circle, but output only the combining mark. The bracket keys are labeled `⌜` and `⌝` for font compatibility, but output `⸢` and `⸣`.
+The layout requests Calibri first and falls back to the iOS system font stack. Combining-mark keys display a dotted circle, but output only the combining mark. The bracket keys are labeled `⌜` and `⌝` for font compatibility, but output `⸢` and `⸣`.

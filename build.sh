@@ -10,5 +10,5 @@ else
   KMC=(npx -y @keymanapp/kmc)
 fi
 
-"${KMC[@]}" build source/cuc_translit.kmn -o build/cuc_translit.js
-"${KMC[@]}" build source/cuc_translit.kps -o build/cuc_translit.kmp
+"${KMC[@]}" build source/ugaritic_translit.kmn -o build/ugaritic_translit.js
+"${KMC[@]}" build source/ugaritic_translit.kps -o build/ugaritic_translit.kmp

@@ -1,9 +1,9 @@
 store(&VERSION) '10.0'
-store(&NAME) 'CUC Transliteration'
+store(&NAME) 'Ugaritic Transliteration Keyboard'
 store(&COPYRIGHT) 'MIT'
-store(&MESSAGE) 'ASCII keyboard with CUC transliteration long-press characters.'
+store(&MESSAGE) 'ASCII keyboard with Ugaritic transliteration long-press characters.'
 store(&TARGETS) 'any'
-store(&LAYOUTFILE) 'cuc_translit.keyman-touch-layout'
+store(&LAYOUTFILE) 'ugaritic_translit.keyman-touch-layout'
 store(&KEYBOARDVERSION) '1.0.0'
 
 begin Unicode > use(main)
@@ -40,12 +40,12 @@ store(touch_out) U+0021 U+0022 U+0023 U+0024 U+0025 U+0026 U+0027 U+0028 \
   U+2E23
 
 group(main) using keys
++ [U_E100] > U+0042 U+0331
++ [U_E101] > U+0047 U+0304
++ [U_E102] > U+004B U+0331
++ [U_E103] > U+0050 U+0304
++ [U_E104] > U+0062 U+0331
++ [U_E105] > U+0067 U+0304
++ [U_E106] > U+006B U+0331
++ [U_E107] > U+0070 U+0304
 + any(touch_key) > index(touch_out, 1)
-+ [T_0042_0331] > U+0042 U+0331
-+ [T_0047_0304] > U+0047 U+0304
-+ [T_004B_0331] > U+004B U+0331
-+ [T_0050_0304] > U+0050 U+0304
-+ [T_0062_0331] > U+0062 U+0331
-+ [T_0067_0304] > U+0067 U+0304
-+ [T_006B_0331] > U+006B U+0331
-+ [T_0070_0304] > U+0070 U+0304

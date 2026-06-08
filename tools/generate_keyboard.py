@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the CUC transliteration Keyman keyboard source files."""
+"""Generate the Ugaritic transliteration Keyman keyboard source files."""
 
 from __future__ import annotations
 
@@ -10,9 +10,10 @@ from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "source"
-KEYBOARD_ID = "cuc_translit"
-KEYBOARD_NAME = "CUC Transliteration"
+KEYBOARD_ID = "ugaritic_translit"
+KEYBOARD_NAME = "Ugaritic Transliteration Keyboard"
 VERSION = "1.0.0"
+FONT_STACK = 'Calibri, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif'
 
 
 SPECIALS = [
@@ -76,6 +77,17 @@ SPECIALS = [
     "P\u0304",
 ]
 
+MULTI_OUTPUTS = {
+    "b\u0331",
+    "g\u0304",
+    "k\u0331",
+    "p\u0304",
+    "B\u0331",
+    "G\u0304",
+    "K\u0331",
+    "P\u0304",
+}
+
 COMBINING_LABELS = {
     "\u0357": "◌͗",
     "\u0351": "◌͑",
@@ -129,14 +141,14 @@ SHIFT_LONGPRESS = {
 
 PHONE_ROWS = [
     [("K_Q", "q"), ("K_W", "w"), ("K_E", "e"), ("K_R", "r"), ("K_T", "t"), ("K_Y", "y"), ("K_U", "u"), ("K_I", "i"), ("K_O", "o"), ("K_P", "p")],
-    [("K_A", "a"), ("K_S", "s"), ("K_D", "d"), ("K_F", "f"), ("K_G", "g"), ("K_H", "h"), ("K_J", "j"), ("K_K", "k"), ("K_L", "l")],
-    [("K_Z", "z"), ("K_X", "x"), ("K_C", "c"), ("K_V", "v"), ("K_B", "b"), ("K_N", "n"), ("K_M", "m"), ("U_0294", "ʔ"), ("U_0295", "ʕ")],
+    [("K_A", "a"), ("K_S", "s"), ("K_D", "d"), ("K_F", "f"), ("K_G", "g"), ("K_H", "h"), ("K_J", "j"), ("K_K", "k"), ("K_L", "l"), ("U_0294", "ʔ")],
+    [("K_Z", "z"), ("K_X", "x"), ("K_C", "c"), ("K_V", "v"), ("K_B", "b"), ("K_N", "n"), ("K_M", "m"), ("U_0295", "ʕ")],
 ]
 
 SHIFT_ROWS = [
     [("K_Q", "Q"), ("K_W", "W"), ("K_E", "E"), ("K_R", "R"), ("K_T", "T"), ("K_Y", "Y"), ("K_U", "U"), ("K_I", "I"), ("K_O", "O"), ("K_P", "P")],
-    [("K_A", "A"), ("K_S", "S"), ("K_D", "D"), ("K_F", "F"), ("K_G", "G"), ("K_H", "H"), ("K_J", "J"), ("K_K", "K"), ("K_L", "L")],
-    [("K_Z", "Z"), ("K_X", "X"), ("K_C", "C"), ("K_V", "V"), ("K_B", "B"), ("K_N", "N"), ("K_M", "M"), ("U_0294", "ʔ"), ("U_0295", "ʕ")],
+    [("K_A", "A"), ("K_S", "S"), ("K_D", "D"), ("K_F", "F"), ("K_G", "G"), ("K_H", "H"), ("K_J", "J"), ("K_K", "K"), ("K_L", "L"), ("U_0294", "ʔ")],
+    [("K_Z", "Z"), ("K_X", "X"), ("K_C", "C"), ("K_V", "V"), ("K_B", "B"), ("K_N", "N"), ("K_M", "M"), ("U_0295", "ʕ")],
 ]
 
 NUMERIC_ROWS = [
@@ -163,9 +175,14 @@ def unicode_out(char: str) -> str:
 
 
 CUSTOM_OUTPUTS: dict[str, str] = {}
+CUSTOM_IDS: dict[str, str] = {
+    text: f"U_{0xE100 + index:04X}" for index, text in enumerate(sorted(MULTI_OUTPUTS))
+}
 
 
 def custom_key_id(text: str) -> str:
+    if text in CUSTOM_IDS:
+        return CUSTOM_IDS[text]
     return "T_" + "_".join(f"{ord(ch):04X}" for ch in text)
 
 
@@ -233,7 +250,7 @@ def base_layer(layer_id: str, rows: list[list[tuple[str, str]]], *, shifted: boo
             keys.append(key_obj(output_key_id, text, hint="" if sk else None, layer="default" if shifted else None, sk=sk))
         if row_id == 3:
             keys.append(key_obj("K_BKSP", "*BkSp*", sp=1, width=120))
-        elif row_id == 2:
+        elif row_id == 2 and len(pairs) < 10:
             keys.append(spacer(layer_id, row_id))
         layout_rows.append(row(row_id, keys))
 
@@ -289,9 +306,10 @@ def diacritics_layer() -> dict:
         row(
             3,
             [
-                key_obj("K_LCONTROL", "123", sp=1, nextlayer="numeric", width=180),
+                key_obj("K_SYMBOLS", "ABC", sp=1, nextlayer="default", width=140),
+                key_obj("K_LCONTROL", "123", sp=1, nextlayer="numeric", width=140),
                 key_obj("K_LOPT", "*Menu*", sp=1, width=120),
-                key_obj("K_SPACE", "", width=440),
+                key_obj("K_SPACE", "", width=360),
                 key_obj("K_ENTER", "*Enter*", sp=1, width=140),
             ],
         )
@@ -302,8 +320,8 @@ def diacritics_layer() -> dict:
 def make_layout() -> dict:
     phone = {
         "displayUnderlying": False,
-        "fontsize": "1.15em",
-        "font": "Calibri",
+        "fontsize": "1.25em",
+        "font": FONT_STACK,
         "layer": [
             base_layer("default", PHONE_ROWS, shifted=False),
             base_layer("shift", SHIFT_ROWS, shifted=True),
@@ -312,8 +330,8 @@ def make_layout() -> dict:
         ],
     }
     tablet = json.loads(json.dumps(phone))
-    tablet["fontsize"] = "1.2em"
-    tablet["font"] = "Calibri"
+    tablet["fontsize"] = "1.3em"
+    tablet["font"] = FONT_STACK
     return {"phone": phone, "tablet": tablet}
 
 
@@ -327,7 +345,10 @@ def collect_unicode_keys(layout: dict) -> list[str]:
         if isinstance(node, dict):
             key_id = node.get("id")
             if isinstance(key_id, str) and key_id.startswith("U_"):
-                chars.add(chr(int(key_id[2:], 16)))
+                codepoint = int(key_id[2:], 16)
+                if 0xE000 <= codepoint <= 0xF8FF:
+                    return
+                chars.add(chr(codepoint))
             for value in node.values():
                 walk(value)
         elif isinstance(node, list):
@@ -361,7 +382,7 @@ def write_keyboard_source(layout: dict) -> None:
             f"store(&VERSION) '10.0'",
             f"store(&NAME) '{KEYBOARD_NAME}'",
             "store(&COPYRIGHT) 'MIT'",
-            "store(&MESSAGE) 'ASCII keyboard with CUC transliteration long-press characters.'",
+            "store(&MESSAGE) 'ASCII keyboard with Ugaritic transliteration long-press characters.'",
             "store(&TARGETS) 'any'",
             f"store(&LAYOUTFILE) '{KEYBOARD_ID}.keyman-touch-layout'",
             f"store(&KEYBOARDVERSION) '{VERSION}'",
@@ -372,8 +393,8 @@ def write_keyboard_source(layout: dict) -> None:
             wrapped_store("touch_out", [unicode_out(ch) for ch in chars]),
             "",
             "group(main) using keys",
-            "+ any(touch_key) > index(touch_out, 1)",
             *custom_rules,
+            "+ any(touch_key) > index(touch_out, 1)",
             "",
         ]
     )
@@ -394,9 +415,9 @@ def write_package_source() -> None:
   <Info>
     <Name URL="">{KEYBOARD_NAME}</Name>
     <Copyright URL="">MIT</Copyright>
-    <Author URL="">CUC project</Author>
+    <Author URL="">Ugaritic transliteration project</Author>
     <Version URL="">{VERSION}</Version>
-    <Description URL="">ASCII keyboard with long-press access to Ugaritic transliteration and editorial characters used in CUC review.</Description>
+    <Description URL="">ASCII keyboard with long-press access to Ugaritic transliteration and editorial characters.</Description>
   </Info>
   <Files>
     <File>
@@ -435,22 +456,22 @@ def write_package_source() -> None:
 def write_docs() -> None:
     readme = """<!doctype html>
 <html>
-<head><meta charset="utf-8"><title>CUC Transliteration Keyboard</title></head>
+<head><meta charset="utf-8"><title>Ugaritic Transliteration Keyboard</title></head>
 <body>
-<h1>CUC Transliteration Keyboard</h1>
+<h1>Ugaritic Transliteration Keyboard</h1>
 <p>Type normal ASCII on the main keyboard. Shifted letter keys output capital ASCII letters.</p>
 <p>Long-press common base letters for transliteration characters. Shift first, then long-press the capital base letter for capital transliteration characters.</p>
 <p>The main layer includes ʔ and ʕ. Long-press them for related aleph and ayin marks.</p>
 <p>Tap <b>123</b> for punctuation and editorial brackets. The bracket keys labeled ⌜ and ⌝ output ⸢ and ⸣.</p>
-<p>Tap <b>diac</b> for combining marks. Combining marks output the mark itself; the dotted circle is shown only as a key label.</p>
+<p>Tap <b>diac</b> for combining marks. Combining marks output the mark itself; the dotted circle is shown only as a key label. Tap <b>ABC</b> to return to the main keyboard.</p>
 </body>
 </html>
 """
     welcome = """<!doctype html>
 <html>
-<head><meta charset="utf-8"><title>CUC Transliteration</title></head>
+<head><meta charset="utf-8"><title>Ugaritic Transliteration Keyboard</title></head>
 <body>
-<h1>CUC Transliteration</h1>
+<h1>Ugaritic Transliteration Keyboard</h1>
 <p>Installed. Use long-press variants on ASCII keys. Tap 123 → diac for combining marks.</p>
 </body>
 </html>
@@ -462,7 +483,7 @@ def write_docs() -> None:
 def write_project_readme() -> None:
     text = f"""# semitic-keyman
 
-Keyman keyboard source for Semitic transliteration, currently packaged as **{KEYBOARD_NAME}** for iOS/Android/Web touch keyboards.
+Keyman keyboard source for the **{KEYBOARD_NAME}** package for iOS/Android/Web touch keyboards.
 
 The installable iOS package is:
 
@@ -492,9 +513,9 @@ Install it on iPhone by opening the `.kmp` file with the Keyman app, or from Key
 - Shift layer: capital ASCII letters; shifted `.` outputs `>`.
 - Long-press: transliteration characters, including capital variants from shifted base letters and `ḇ ḡ ḵ p̄` plus `Ḇ Ḡ Ḵ P̄`.
 - `123`: ASCII numbers, punctuation, and editorial brackets `⸢` / `⸣`.
-- `diac`: combining marks.
+- `diac`: combining marks, with an `ABC` key to return to the main layer.
 
-The layout requests Calibri as its display font. Combining-mark keys display a dotted circle, but output only the combining mark. The bracket keys are labeled `⌜` and `⌝` for font compatibility, but output `⸢` and `⸣`.
+The layout requests Calibri first and falls back to the iOS system font stack. Combining-mark keys display a dotted circle, but output only the combining mark. The bracket keys are labeled `⌜` and `⌝` for font compatibility, but output `⸢` and `⸣`.
 """
     (ROOT / "README.md").write_text(text, encoding="utf-8")
 
