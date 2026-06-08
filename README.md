@@ -26,8 +26,10 @@ Install it on iPhone by opening the `.kmp` file with the Keyman app, or from Key
 
 ## Layout
 
-- Main layer: normal ASCII letters with long-press transliteration variants.
-- `123`: ASCII numbers and punctuation.
-- `marks`: combining marks and editorial brackets.
+- Main layer: normal ASCII letters, plus visible `ʔ` and `ʕ`.
+- Shift layer: capital ASCII letters; shifted `.` outputs `>`.
+- Long-press: transliteration characters, including capital variants from shifted base letters and `ḇ ḡ ḵ p̄` plus `Ḇ Ḡ Ḵ P̄`.
+- `123`: ASCII numbers, punctuation, and editorial brackets `⸢` / `⸣`.
+- `diac`: combining marks.
 
-Combining-mark keys display a dotted circle, but output only the combining mark.
+The layout requests Calibri as its display font. Combining-mark keys display a dotted circle, but output only the combining mark. The bracket keys are labeled `⌜` and `⌝` for font compatibility, but output `⸢` and `⸣`.

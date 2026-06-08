@@ -66,6 +66,14 @@ SPECIALS = [
     "\u032e",
     "⸢",
     "⸣",
+    "b\u0331",
+    "g\u0304",
+    "k\u0331",
+    "p\u0304",
+    "B\u0331",
+    "G\u0304",
+    "K\u0331",
+    "P\u0304",
 ]
 
 COMBINING_LABELS = {
@@ -83,43 +91,62 @@ COMBINING_LABELS = {
     "\u032e": "◌̮",
 }
 
+KEY_LABELS = {
+    **COMBINING_LABELS,
+    "⸢": "⌜",
+    "⸣": "⌝",
+}
+
 LONGPRESS = {
     "K_A": ["ả"],
     "K_I": ["ỉ"],
     "K_U": ["ủ"],
     "K_E": ["ə"],
-    "K_D": ["ð", "ḏ", "Ð", "Ḏ"],
-    "K_G": ["ġ", "ģ", "Ġ", "Ģ"],
-    "K_H": ["ḥ", "ḫ", "Ḥ", "Ḫ"],
-    "K_S": ["ś", "ṣ", "š", "Ś", "Ṣ", "Š"],
-    "K_T": ["ṭ", "ṯ", "θ", "ө", "Ṭ", "Ṯ"],
-    "K_Z": ["ẓ", "Ẓ"],
-    "K_QUOTE": ["ʔ", "ʕ", "ʾ", "ʿ", "ˀ", "ˁ"],
+    "K_B": ["b\u0331"],
+    "K_D": ["ð", "ḏ"],
+    "K_G": ["ġ", "ģ", "g\u0304"],
+    "K_H": ["ḥ", "ḫ"],
+    "K_K": ["k\u0331"],
+    "K_P": ["p\u0304"],
+    "K_S": ["ś", "ṣ", "š"],
+    "K_T": ["ṭ", "ṯ", "θ", "ө"],
+    "K_Z": ["ẓ"],
+    "U_0294": ["ʾ", "ˀ", "'"],
+    "U_0295": ["ʿ", "ˁ", '"'],
+}
+
+SHIFT_LONGPRESS = {
+    "U_0042": ["B\u0331"],
+    "U_0044": ["Ð", "Ḏ"],
+    "U_0047": ["Ġ", "Ģ", "G\u0304"],
+    "U_0048": ["Ḥ", "Ḫ"],
+    "U_004B": ["K\u0331"],
+    "U_0050": ["P\u0304"],
+    "U_0053": ["Ś", "Ṣ", "Š"],
+    "U_0054": ["Ṭ", "Ṯ"],
+    "U_005A": ["Ẓ"],
 }
 
 PHONE_ROWS = [
     [("K_Q", "q"), ("K_W", "w"), ("K_E", "e"), ("K_R", "r"), ("K_T", "t"), ("K_Y", "y"), ("K_U", "u"), ("K_I", "i"), ("K_O", "o"), ("K_P", "p")],
     [("K_A", "a"), ("K_S", "s"), ("K_D", "d"), ("K_F", "f"), ("K_G", "g"), ("K_H", "h"), ("K_J", "j"), ("K_K", "k"), ("K_L", "l")],
-    [("K_Z", "z"), ("K_X", "x"), ("K_C", "c"), ("K_V", "v"), ("K_B", "b"), ("K_N", "n"), ("K_M", "m"), ("K_QUOTE", "'")],
+    [("K_Z", "z"), ("K_X", "x"), ("K_C", "c"), ("K_V", "v"), ("K_B", "b"), ("K_N", "n"), ("K_M", "m"), ("U_0294", "ʔ"), ("U_0295", "ʕ")],
 ]
 
 SHIFT_ROWS = [
     [("K_Q", "Q"), ("K_W", "W"), ("K_E", "E"), ("K_R", "R"), ("K_T", "T"), ("K_Y", "Y"), ("K_U", "U"), ("K_I", "I"), ("K_O", "O"), ("K_P", "P")],
     [("K_A", "A"), ("K_S", "S"), ("K_D", "D"), ("K_F", "F"), ("K_G", "G"), ("K_H", "H"), ("K_J", "J"), ("K_K", "K"), ("K_L", "L")],
-    [("K_Z", "Z"), ("K_X", "X"), ("K_C", "C"), ("K_V", "V"), ("K_B", "B"), ("K_N", "N"), ("K_M", "M"), ("K_QUOTE", '"')],
+    [("K_Z", "Z"), ("K_X", "X"), ("K_C", "C"), ("K_V", "V"), ("K_B", "B"), ("K_N", "N"), ("K_M", "M"), ("U_0294", "ʔ"), ("U_0295", "ʕ")],
 ]
 
 NUMERIC_ROWS = [
     list("1234567890"),
     list("@#$%&+-*/"),
-    list("()[]{}<>"),
-    list(".,:;!?=_"),
+    ["(", ")", "[", "]", "{", "}", "⸢", "⸣"],
+    [".", ",", ":", ";", "!", "?", "=", "_", "<", ">"],
 ]
 
-MARK_ROWS = [
-    ["ả", "ỉ", "ủ", "ə", "ʔ", "ʕ", "ʾ", "ʿ", "ˀ", "ˁ"],
-    ["ð", "ḏ", "ġ", "ģ", "ḥ", "ḫ", "ś", "ṣ", "š"],
-    ["ṭ", "ṯ", "ө", "θ", "ẓ", "⸢", "⸣"],
+DIACRITIC_ROWS = [
     ["\u0357", "\u0351", "\u0300", "\u0301", "\u0304", "\u0302", "\u030c", "\u0306", "\u030a"],
     ["\u0323", "\u0331", "\u032e"],
 ]
@@ -135,8 +162,39 @@ def unicode_out(char: str) -> str:
     return f"U+{ord(char):04X}"
 
 
-def key_obj(key_id: str, text: str, *, layer: str | None = None, width: int | None = None, sp: int | None = None, nextlayer: str | None = None, sk: list[str] | None = None) -> dict:
+CUSTOM_OUTPUTS: dict[str, str] = {}
+
+
+def custom_key_id(text: str) -> str:
+    return "T_" + "_".join(f"{ord(ch):04X}" for ch in text)
+
+
+def output_id(text: str) -> str:
+    if len(text) == 1:
+        return unicode_id(text)
+    key_id = custom_key_id(text)
+    CUSTOM_OUTPUTS[key_id] = text
+    return key_id
+
+
+def output_codepoints(text: str) -> str:
+    return " ".join(unicode_out(ch) for ch in text)
+
+
+def key_obj(
+    key_id: str,
+    text: str,
+    *,
+    hint: str | None = None,
+    layer: str | None = None,
+    width: int | None = None,
+    sp: int | None = None,
+    nextlayer: str | None = None,
+    sk: list[str] | None = None,
+) -> dict:
     obj: dict[str, object] = {"id": key_id, "text": text}
+    if hint is not None:
+        obj["hint"] = hint
     if layer is not None:
         obj["layer"] = layer
     if width is not None:
@@ -146,16 +204,20 @@ def key_obj(key_id: str, text: str, *, layer: str | None = None, width: int | No
     if nextlayer is not None:
         obj["nextlayer"] = nextlayer
     if sk:
-        obj["sk"] = [{"text": COMBINING_LABELS.get(ch, ch), "id": unicode_id(ch)} for ch in sk]
+        obj["sk"] = [{"text": KEY_LABELS.get(ch, ch), "id": output_id(ch)} for ch in sk]
     return obj
 
 
 def char_key(char: str, *, width: int | None = None, layer: str | None = None) -> dict:
-    return key_obj(unicode_id(char), COMBINING_LABELS.get(char, char), width=width, layer=layer)
+    return key_obj(output_id(char), KEY_LABELS.get(char, char), width=width, layer=layer)
 
 
 def row(row_id: int, keys: list[dict]) -> dict:
     return {"id": row_id, "key": keys}
+
+
+def spacer(layer_id: str, row_id: int) -> dict:
+    return key_obj(f"T_{layer_id}_{row_id}_spacer", "", width=10, sp=10)
 
 
 def base_layer(layer_id: str, rows: list[list[tuple[str, str]]], *, shifted: bool) -> dict:
@@ -165,9 +227,14 @@ def base_layer(layer_id: str, rows: list[list[tuple[str, str]]], *, shifted: boo
         if row_id == 3:
             keys.append(key_obj("K_SHIFT", "*Shift*", sp=2 if shifted else 1, nextlayer="default" if shifted else "shift", width=120))
         for key_id, text in pairs:
-            keys.append(key_obj(key_id, text, layer="default" if shifted else None, sk=LONGPRESS.get(key_id)))
+            output_key_id = output_id(text) if shifted and len(text) == 1 and text.isalpha() else key_id
+            sk_lookup_id = output_key_id if shifted else key_id
+            sk = SHIFT_LONGPRESS.get(sk_lookup_id) if shifted else LONGPRESS.get(key_id)
+            keys.append(key_obj(output_key_id, text, hint="" if sk else None, layer="default" if shifted else None, sk=sk))
         if row_id == 3:
             keys.append(key_obj("K_BKSP", "*BkSp*", sp=1, width=120))
+        elif row_id == 2:
+            keys.append(spacer(layer_id, row_id))
         layout_rows.append(row(row_id, keys))
 
     layout_rows.append(
@@ -177,7 +244,7 @@ def base_layer(layer_id: str, rows: list[list[tuple[str, str]]], *, shifted: boo
                 key_obj("K_NUMLOCK", "123", sp=1, nextlayer="numeric", width=140),
                 key_obj("K_LOPT", "*Menu*", sp=1, width=120),
                 key_obj("K_SPACE", "", width=520),
-                key_obj("K_PERIOD", ".", sk=[",", "?", "!"], width=100),
+                char_key(">" if shifted else ".", width=100, layer="default" if shifted else None),
                 key_obj("K_ENTER", "*Enter*", sp=1, width=140),
             ],
         )
@@ -192,12 +259,14 @@ def numeric_layer() -> dict:
         if row_id == 3:
             keys.insert(0, key_obj("K_SYMBOLS", "ABC", sp=1, nextlayer="default", width=120))
             keys.append(key_obj("K_BKSP", "*BkSp*", sp=1, width=120))
+        else:
+            keys.append(spacer("numeric", row_id))
         layout_rows.append(row(row_id, keys))
     layout_rows.append(
         row(
             5,
             [
-                key_obj("K_LCONTROL", "marks", sp=1, nextlayer="marks", width=180),
+                key_obj("K_LCONTROL", "diac", sp=1, nextlayer="diacritics", width=180),
                 key_obj("K_LOPT", "*Menu*", sp=1, width=120),
                 key_obj("K_SPACE", "", width=440),
                 key_obj("K_ENTER", "*Enter*", sp=1, width=140),
@@ -207,17 +276,18 @@ def numeric_layer() -> dict:
     return {"id": "numeric", "row": layout_rows}
 
 
-def marks_layer() -> dict:
+def diacritics_layer() -> dict:
     layout_rows = []
-    for row_id, chars in enumerate(MARK_ROWS, start=1):
+    for row_id, chars in enumerate(DIACRITIC_ROWS, start=1):
         keys = [char_key(ch) for ch in chars]
-        if row_id == 3:
-            keys.insert(0, key_obj("K_SYMBOLS", "ABC", sp=1, nextlayer="default", width=120))
+        if row_id == 1:
             keys.append(key_obj("K_BKSP", "*BkSp*", sp=1, width=120))
+        else:
+            keys.append(spacer("diacritics", row_id))
         layout_rows.append(row(row_id, keys))
     layout_rows.append(
         row(
-            6,
+            3,
             [
                 key_obj("K_LCONTROL", "123", sp=1, nextlayer="numeric", width=180),
                 key_obj("K_LOPT", "*Menu*", sp=1, width=120),
@@ -226,27 +296,32 @@ def marks_layer() -> dict:
             ],
         )
     )
-    return {"id": "marks", "row": layout_rows}
+    return {"id": "diacritics", "row": layout_rows}
 
 
 def make_layout() -> dict:
     phone = {
         "displayUnderlying": False,
-        "fontsize": "0.9em",
+        "fontsize": "1.15em",
+        "font": "Calibri",
         "layer": [
             base_layer("default", PHONE_ROWS, shifted=False),
             base_layer("shift", SHIFT_ROWS, shifted=True),
             numeric_layer(),
-            marks_layer(),
+            diacritics_layer(),
         ],
     }
     tablet = json.loads(json.dumps(phone))
-    tablet["fontsize"] = "1em"
+    tablet["fontsize"] = "1.2em"
+    tablet["font"] = "Calibri"
     return {"phone": phone, "tablet": tablet}
 
 
 def collect_unicode_keys(layout: dict) -> list[str]:
-    chars: set[str] = set(SPECIALS)
+    chars: set[str] = {ch for ch in SPECIALS if len(ch) == 1}
+    for text in SPECIALS:
+        if len(text) > 1:
+            CUSTOM_OUTPUTS[custom_key_id(text)] = text
 
     def walk(node: object) -> None:
         if isinstance(node, dict):
@@ -277,6 +352,10 @@ def wrapped_store(name: str, values: Iterable[str]) -> str:
 
 def write_keyboard_source(layout: dict) -> None:
     chars = collect_unicode_keys(layout)
+    custom_rules = [
+        f"+ [{key_id}] > {output_codepoints(text)}"
+        for key_id, text in sorted(CUSTOM_OUTPUTS.items())
+    ]
     kmn = "\n".join(
         [
             f"store(&VERSION) '10.0'",
@@ -294,6 +373,7 @@ def write_keyboard_source(layout: dict) -> None:
             "",
             "group(main) using keys",
             "+ any(touch_key) > index(touch_out, 1)",
+            *custom_rules,
             "",
         ]
     )
@@ -358,8 +438,11 @@ def write_docs() -> None:
 <head><meta charset="utf-8"><title>CUC Transliteration Keyboard</title></head>
 <body>
 <h1>CUC Transliteration Keyboard</h1>
-<p>Type normal ASCII on the main keyboard. Long-press common base letters for transliteration characters: a, i, u, e, d, g, h, s, t, z, and the apostrophe key.</p>
-<p>Tap <b>123</b>, then <b>marks</b>, for combining marks and editorial brackets. Combining marks output the mark itself; the dotted circle is shown only as a key label.</p>
+<p>Type normal ASCII on the main keyboard. Shifted letter keys output capital ASCII letters.</p>
+<p>Long-press common base letters for transliteration characters. Shift first, then long-press the capital base letter for capital transliteration characters.</p>
+<p>The main layer includes ʔ and ʕ. Long-press them for related aleph and ayin marks.</p>
+<p>Tap <b>123</b> for punctuation and editorial brackets. The bracket keys labeled ⌜ and ⌝ output ⸢ and ⸣.</p>
+<p>Tap <b>diac</b> for combining marks. Combining marks output the mark itself; the dotted circle is shown only as a key label.</p>
 </body>
 </html>
 """
@@ -368,7 +451,7 @@ def write_docs() -> None:
 <head><meta charset="utf-8"><title>CUC Transliteration</title></head>
 <body>
 <h1>CUC Transliteration</h1>
-<p>Installed. Use long-press variants on ASCII keys or open the marks layer from 123 → marks.</p>
+<p>Installed. Use long-press variants on ASCII keys. Tap 123 → diac for combining marks.</p>
 </body>
 </html>
 """
@@ -405,11 +488,13 @@ Install it on iPhone by opening the `.kmp` file with the Keyman app, or from Key
 
 ## Layout
 
-- Main layer: normal ASCII letters with long-press transliteration variants.
-- `123`: ASCII numbers and punctuation.
-- `marks`: combining marks and editorial brackets.
+- Main layer: normal ASCII letters, plus visible `ʔ` and `ʕ`.
+- Shift layer: capital ASCII letters; shifted `.` outputs `>`.
+- Long-press: transliteration characters, including capital variants from shifted base letters and `ḇ ḡ ḵ p̄` plus `Ḇ Ḡ Ḵ P̄`.
+- `123`: ASCII numbers, punctuation, and editorial brackets `⸢` / `⸣`.
+- `diac`: combining marks.
 
-Combining-mark keys display a dotted circle, but output only the combining mark.
+The layout requests Calibri as its display font. Combining-mark keys display a dotted circle, but output only the combining mark. The bracket keys are labeled `⌜` and `⌝` for font compatibility, but output `⸢` and `⸣`.
 """
     (ROOT / "README.md").write_text(text, encoding="utf-8")
 
