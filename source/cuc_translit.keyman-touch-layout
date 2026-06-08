@@ -1,0 +1,2350 @@
+{
+  "phone": {
+    "displayUnderlying": false,
+    "fontsize": "0.9em",
+    "layer": [
+      {
+        "id": "default",
+        "row": [
+          {
+            "id": 1,
+            "key": [
+              {
+                "id": "K_Q",
+                "text": "q"
+              },
+              {
+                "id": "K_W",
+                "text": "w"
+              },
+              {
+                "id": "K_E",
+                "text": "e",
+                "sk": [
+                  {
+                    "text": "ə",
+                    "id": "U_0259"
+                  }
+                ]
+              },
+              {
+                "id": "K_R",
+                "text": "r"
+              },
+              {
+                "id": "K_T",
+                "text": "t",
+                "sk": [
+                  {
+                    "text": "ṭ",
+                    "id": "U_1E6D"
+                  },
+                  {
+                    "text": "ṯ",
+                    "id": "U_1E6F"
+                  },
+                  {
+                    "text": "θ",
+                    "id": "U_03B8"
+                  },
+                  {
+                    "text": "ө",
+                    "id": "U_04E9"
+                  },
+                  {
+                    "text": "Ṭ",
+                    "id": "U_1E6C"
+                  },
+                  {
+                    "text": "Ṯ",
+                    "id": "U_1E6E"
+                  }
+                ]
+              },
+              {
+                "id": "K_Y",
+                "text": "y"
+              },
+              {
+                "id": "K_U",
+                "text": "u",
+                "sk": [
+                  {
+                    "text": "ủ",
+                    "id": "U_1EE7"
+                  }
+                ]
+              },
+              {
+                "id": "K_I",
+                "text": "i",
+                "sk": [
+                  {
+                    "text": "ỉ",
+                    "id": "U_1EC9"
+                  }
+                ]
+              },
+              {
+                "id": "K_O",
+                "text": "o"
+              },
+              {
+                "id": "K_P",
+                "text": "p"
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "key": [
+              {
+                "id": "K_A",
+                "text": "a",
+                "sk": [
+                  {
+                    "text": "ả",
+                    "id": "U_1EA3"
+                  }
+                ]
+              },
+              {
+                "id": "K_S",
+                "text": "s",
+                "sk": [
+                  {
+                    "text": "ś",
+                    "id": "U_015B"
+                  },
+                  {
+                    "text": "ṣ",
+                    "id": "U_1E63"
+                  },
+                  {
+                    "text": "š",
+                    "id": "U_0161"
+                  },
+                  {
+                    "text": "Ś",
+                    "id": "U_015A"
+                  },
+                  {
+                    "text": "Ṣ",
+                    "id": "U_1E62"
+                  },
+                  {
+                    "text": "Š",
+                    "id": "U_0160"
+                  }
+                ]
+              },
+              {
+                "id": "K_D",
+                "text": "d",
+                "sk": [
+                  {
+                    "text": "ð",
+                    "id": "U_00F0"
+                  },
+                  {
+                    "text": "ḏ",
+                    "id": "U_1E0F"
+                  },
+                  {
+                    "text": "Ð",
+                    "id": "U_00D0"
+                  },
+                  {
+                    "text": "Ḏ",
+                    "id": "U_1E0E"
+                  }
+                ]
+              },
+              {
+                "id": "K_F",
+                "text": "f"
+              },
+              {
+                "id": "K_G",
+                "text": "g",
+                "sk": [
+                  {
+                    "text": "ġ",
+                    "id": "U_0121"
+                  },
+                  {
+                    "text": "ģ",
+                    "id": "U_0123"
+                  },
+                  {
+                    "text": "Ġ",
+                    "id": "U_0120"
+                  },
+                  {
+                    "text": "Ģ",
+                    "id": "U_0122"
+                  }
+                ]
+              },
+              {
+                "id": "K_H",
+                "text": "h",
+                "sk": [
+                  {
+                    "text": "ḥ",
+                    "id": "U_1E25"
+                  },
+                  {
+                    "text": "ḫ",
+                    "id": "U_1E2B"
+                  },
+                  {
+                    "text": "Ḥ",
+                    "id": "U_1E24"
+                  },
+                  {
+                    "text": "Ḫ",
+                    "id": "U_1E2A"
+                  }
+                ]
+              },
+              {
+                "id": "K_J",
+                "text": "j"
+              },
+              {
+                "id": "K_K",
+                "text": "k"
+              },
+              {
+                "id": "K_L",
+                "text": "l"
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "key": [
+              {
+                "id": "K_SHIFT",
+                "text": "*Shift*",
+                "width": 120,
+                "sp": 1,
+                "nextlayer": "shift"
+              },
+              {
+                "id": "K_Z",
+                "text": "z",
+                "sk": [
+                  {
+                    "text": "ẓ",
+                    "id": "U_1E93"
+                  },
+                  {
+                    "text": "Ẓ",
+                    "id": "U_1E92"
+                  }
+                ]
+              },
+              {
+                "id": "K_X",
+                "text": "x"
+              },
+              {
+                "id": "K_C",
+                "text": "c"
+              },
+              {
+                "id": "K_V",
+                "text": "v"
+              },
+              {
+                "id": "K_B",
+                "text": "b"
+              },
+              {
+                "id": "K_N",
+                "text": "n"
+              },
+              {
+                "id": "K_M",
+                "text": "m"
+              },
+              {
+                "id": "K_QUOTE",
+                "text": "'",
+                "sk": [
+                  {
+                    "text": "ʔ",
+                    "id": "U_0294"
+                  },
+                  {
+                    "text": "ʕ",
+                    "id": "U_0295"
+                  },
+                  {
+                    "text": "ʾ",
+                    "id": "U_02BE"
+                  },
+                  {
+                    "text": "ʿ",
+                    "id": "U_02BF"
+                  },
+                  {
+                    "text": "ˀ",
+                    "id": "U_02C0"
+                  },
+                  {
+                    "text": "ˁ",
+                    "id": "U_02C1"
+                  }
+                ]
+              },
+              {
+                "id": "K_BKSP",
+                "text": "*BkSp*",
+                "width": 120,
+                "sp": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "key": [
+              {
+                "id": "K_NUMLOCK",
+                "text": "123",
+                "width": 140,
+                "sp": 1,
+                "nextlayer": "numeric"
+              },
+              {
+                "id": "K_LOPT",
+                "text": "*Menu*",
+                "width": 120,
+                "sp": 1
+              },
+              {
+                "id": "K_SPACE",
+                "text": "",
+                "width": 520
+              },
+              {
+                "id": "K_PERIOD",
+                "text": ".",
+                "width": 100,
+                "sk": [
+                  {
+                    "text": ",",
+                    "id": "U_002C"
+                  },
+                  {
+                    "text": "?",
+                    "id": "U_003F"
+                  },
+                  {
+                    "text": "!",
+                    "id": "U_0021"
+                  }
+                ]
+              },
+              {
+                "id": "K_ENTER",
+                "text": "*Enter*",
+                "width": 140,
+                "sp": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shift",
+        "row": [
+          {
+            "id": 1,
+            "key": [
+              {
+                "id": "K_Q",
+                "text": "Q",
+                "layer": "default"
+              },
+              {
+                "id": "K_W",
+                "text": "W",
+                "layer": "default"
+              },
+              {
+                "id": "K_E",
+                "text": "E",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ə",
+                    "id": "U_0259"
+                  }
+                ]
+              },
+              {
+                "id": "K_R",
+                "text": "R",
+                "layer": "default"
+              },
+              {
+                "id": "K_T",
+                "text": "T",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ṭ",
+                    "id": "U_1E6D"
+                  },
+                  {
+                    "text": "ṯ",
+                    "id": "U_1E6F"
+                  },
+                  {
+                    "text": "θ",
+                    "id": "U_03B8"
+                  },
+                  {
+                    "text": "ө",
+                    "id": "U_04E9"
+                  },
+                  {
+                    "text": "Ṭ",
+                    "id": "U_1E6C"
+                  },
+                  {
+                    "text": "Ṯ",
+                    "id": "U_1E6E"
+                  }
+                ]
+              },
+              {
+                "id": "K_Y",
+                "text": "Y",
+                "layer": "default"
+              },
+              {
+                "id": "K_U",
+                "text": "U",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ủ",
+                    "id": "U_1EE7"
+                  }
+                ]
+              },
+              {
+                "id": "K_I",
+                "text": "I",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ỉ",
+                    "id": "U_1EC9"
+                  }
+                ]
+              },
+              {
+                "id": "K_O",
+                "text": "O",
+                "layer": "default"
+              },
+              {
+                "id": "K_P",
+                "text": "P",
+                "layer": "default"
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "key": [
+              {
+                "id": "K_A",
+                "text": "A",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ả",
+                    "id": "U_1EA3"
+                  }
+                ]
+              },
+              {
+                "id": "K_S",
+                "text": "S",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ś",
+                    "id": "U_015B"
+                  },
+                  {
+                    "text": "ṣ",
+                    "id": "U_1E63"
+                  },
+                  {
+                    "text": "š",
+                    "id": "U_0161"
+                  },
+                  {
+                    "text": "Ś",
+                    "id": "U_015A"
+                  },
+                  {
+                    "text": "Ṣ",
+                    "id": "U_1E62"
+                  },
+                  {
+                    "text": "Š",
+                    "id": "U_0160"
+                  }
+                ]
+              },
+              {
+                "id": "K_D",
+                "text": "D",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ð",
+                    "id": "U_00F0"
+                  },
+                  {
+                    "text": "ḏ",
+                    "id": "U_1E0F"
+                  },
+                  {
+                    "text": "Ð",
+                    "id": "U_00D0"
+                  },
+                  {
+                    "text": "Ḏ",
+                    "id": "U_1E0E"
+                  }
+                ]
+              },
+              {
+                "id": "K_F",
+                "text": "F",
+                "layer": "default"
+              },
+              {
+                "id": "K_G",
+                "text": "G",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ġ",
+                    "id": "U_0121"
+                  },
+                  {
+                    "text": "ģ",
+                    "id": "U_0123"
+                  },
+                  {
+                    "text": "Ġ",
+                    "id": "U_0120"
+                  },
+                  {
+                    "text": "Ģ",
+                    "id": "U_0122"
+                  }
+                ]
+              },
+              {
+                "id": "K_H",
+                "text": "H",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ḥ",
+                    "id": "U_1E25"
+                  },
+                  {
+                    "text": "ḫ",
+                    "id": "U_1E2B"
+                  },
+                  {
+                    "text": "Ḥ",
+                    "id": "U_1E24"
+                  },
+                  {
+                    "text": "Ḫ",
+                    "id": "U_1E2A"
+                  }
+                ]
+              },
+              {
+                "id": "K_J",
+                "text": "J",
+                "layer": "default"
+              },
+              {
+                "id": "K_K",
+                "text": "K",
+                "layer": "default"
+              },
+              {
+                "id": "K_L",
+                "text": "L",
+                "layer": "default"
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "key": [
+              {
+                "id": "K_SHIFT",
+                "text": "*Shift*",
+                "width": 120,
+                "sp": 2,
+                "nextlayer": "default"
+              },
+              {
+                "id": "K_Z",
+                "text": "Z",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ẓ",
+                    "id": "U_1E93"
+                  },
+                  {
+                    "text": "Ẓ",
+                    "id": "U_1E92"
+                  }
+                ]
+              },
+              {
+                "id": "K_X",
+                "text": "X",
+                "layer": "default"
+              },
+              {
+                "id": "K_C",
+                "text": "C",
+                "layer": "default"
+              },
+              {
+                "id": "K_V",
+                "text": "V",
+                "layer": "default"
+              },
+              {
+                "id": "K_B",
+                "text": "B",
+                "layer": "default"
+              },
+              {
+                "id": "K_N",
+                "text": "N",
+                "layer": "default"
+              },
+              {
+                "id": "K_M",
+                "text": "M",
+                "layer": "default"
+              },
+              {
+                "id": "K_QUOTE",
+                "text": "\"",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ʔ",
+                    "id": "U_0294"
+                  },
+                  {
+                    "text": "ʕ",
+                    "id": "U_0295"
+                  },
+                  {
+                    "text": "ʾ",
+                    "id": "U_02BE"
+                  },
+                  {
+                    "text": "ʿ",
+                    "id": "U_02BF"
+                  },
+                  {
+                    "text": "ˀ",
+                    "id": "U_02C0"
+                  },
+                  {
+                    "text": "ˁ",
+                    "id": "U_02C1"
+                  }
+                ]
+              },
+              {
+                "id": "K_BKSP",
+                "text": "*BkSp*",
+                "width": 120,
+                "sp": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "key": [
+              {
+                "id": "K_NUMLOCK",
+                "text": "123",
+                "width": 140,
+                "sp": 1,
+                "nextlayer": "numeric"
+              },
+              {
+                "id": "K_LOPT",
+                "text": "*Menu*",
+                "width": 120,
+                "sp": 1
+              },
+              {
+                "id": "K_SPACE",
+                "text": "",
+                "width": 520
+              },
+              {
+                "id": "K_PERIOD",
+                "text": ".",
+                "width": 100,
+                "sk": [
+                  {
+                    "text": ",",
+                    "id": "U_002C"
+                  },
+                  {
+                    "text": "?",
+                    "id": "U_003F"
+                  },
+                  {
+                    "text": "!",
+                    "id": "U_0021"
+                  }
+                ]
+              },
+              {
+                "id": "K_ENTER",
+                "text": "*Enter*",
+                "width": 140,
+                "sp": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "numeric",
+        "row": [
+          {
+            "id": 1,
+            "key": [
+              {
+                "id": "U_0031",
+                "text": "1"
+              },
+              {
+                "id": "U_0032",
+                "text": "2"
+              },
+              {
+                "id": "U_0033",
+                "text": "3"
+              },
+              {
+                "id": "U_0034",
+                "text": "4"
+              },
+              {
+                "id": "U_0035",
+                "text": "5"
+              },
+              {
+                "id": "U_0036",
+                "text": "6"
+              },
+              {
+                "id": "U_0037",
+                "text": "7"
+              },
+              {
+                "id": "U_0038",
+                "text": "8"
+              },
+              {
+                "id": "U_0039",
+                "text": "9"
+              },
+              {
+                "id": "U_0030",
+                "text": "0"
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "key": [
+              {
+                "id": "U_0040",
+                "text": "@"
+              },
+              {
+                "id": "U_0023",
+                "text": "#"
+              },
+              {
+                "id": "U_0024",
+                "text": "$"
+              },
+              {
+                "id": "U_0025",
+                "text": "%"
+              },
+              {
+                "id": "U_0026",
+                "text": "&"
+              },
+              {
+                "id": "U_002B",
+                "text": "+"
+              },
+              {
+                "id": "U_002D",
+                "text": "-"
+              },
+              {
+                "id": "U_002A",
+                "text": "*"
+              },
+              {
+                "id": "U_002F",
+                "text": "/"
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "key": [
+              {
+                "id": "K_SYMBOLS",
+                "text": "ABC",
+                "width": 120,
+                "sp": 1,
+                "nextlayer": "default"
+              },
+              {
+                "id": "U_0028",
+                "text": "("
+              },
+              {
+                "id": "U_0029",
+                "text": ")"
+              },
+              {
+                "id": "U_005B",
+                "text": "["
+              },
+              {
+                "id": "U_005D",
+                "text": "]"
+              },
+              {
+                "id": "U_007B",
+                "text": "{"
+              },
+              {
+                "id": "U_007D",
+                "text": "}"
+              },
+              {
+                "id": "U_003C",
+                "text": "<"
+              },
+              {
+                "id": "U_003E",
+                "text": ">"
+              },
+              {
+                "id": "K_BKSP",
+                "text": "*BkSp*",
+                "width": 120,
+                "sp": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "key": [
+              {
+                "id": "U_002E",
+                "text": "."
+              },
+              {
+                "id": "U_002C",
+                "text": ","
+              },
+              {
+                "id": "U_003A",
+                "text": ":"
+              },
+              {
+                "id": "U_003B",
+                "text": ";"
+              },
+              {
+                "id": "U_0021",
+                "text": "!"
+              },
+              {
+                "id": "U_003F",
+                "text": "?"
+              },
+              {
+                "id": "U_003D",
+                "text": "="
+              },
+              {
+                "id": "U_005F",
+                "text": "_"
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "key": [
+              {
+                "id": "K_LCONTROL",
+                "text": "marks",
+                "width": 180,
+                "sp": 1,
+                "nextlayer": "marks"
+              },
+              {
+                "id": "K_LOPT",
+                "text": "*Menu*",
+                "width": 120,
+                "sp": 1
+              },
+              {
+                "id": "K_SPACE",
+                "text": "",
+                "width": 440
+              },
+              {
+                "id": "K_ENTER",
+                "text": "*Enter*",
+                "width": 140,
+                "sp": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "marks",
+        "row": [
+          {
+            "id": 1,
+            "key": [
+              {
+                "id": "U_1EA3",
+                "text": "ả"
+              },
+              {
+                "id": "U_1EC9",
+                "text": "ỉ"
+              },
+              {
+                "id": "U_1EE7",
+                "text": "ủ"
+              },
+              {
+                "id": "U_0259",
+                "text": "ə"
+              },
+              {
+                "id": "U_0294",
+                "text": "ʔ"
+              },
+              {
+                "id": "U_0295",
+                "text": "ʕ"
+              },
+              {
+                "id": "U_02BE",
+                "text": "ʾ"
+              },
+              {
+                "id": "U_02BF",
+                "text": "ʿ"
+              },
+              {
+                "id": "U_02C0",
+                "text": "ˀ"
+              },
+              {
+                "id": "U_02C1",
+                "text": "ˁ"
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "key": [
+              {
+                "id": "U_00F0",
+                "text": "ð"
+              },
+              {
+                "id": "U_1E0F",
+                "text": "ḏ"
+              },
+              {
+                "id": "U_0121",
+                "text": "ġ"
+              },
+              {
+                "id": "U_0123",
+                "text": "ģ"
+              },
+              {
+                "id": "U_1E25",
+                "text": "ḥ"
+              },
+              {
+                "id": "U_1E2B",
+                "text": "ḫ"
+              },
+              {
+                "id": "U_015B",
+                "text": "ś"
+              },
+              {
+                "id": "U_1E63",
+                "text": "ṣ"
+              },
+              {
+                "id": "U_0161",
+                "text": "š"
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "key": [
+              {
+                "id": "K_SYMBOLS",
+                "text": "ABC",
+                "width": 120,
+                "sp": 1,
+                "nextlayer": "default"
+              },
+              {
+                "id": "U_1E6D",
+                "text": "ṭ"
+              },
+              {
+                "id": "U_1E6F",
+                "text": "ṯ"
+              },
+              {
+                "id": "U_04E9",
+                "text": "ө"
+              },
+              {
+                "id": "U_03B8",
+                "text": "θ"
+              },
+              {
+                "id": "U_1E93",
+                "text": "ẓ"
+              },
+              {
+                "id": "U_2E22",
+                "text": "⸢"
+              },
+              {
+                "id": "U_2E23",
+                "text": "⸣"
+              },
+              {
+                "id": "K_BKSP",
+                "text": "*BkSp*",
+                "width": 120,
+                "sp": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "key": [
+              {
+                "id": "U_0357",
+                "text": "◌͗"
+              },
+              {
+                "id": "U_0351",
+                "text": "◌͑"
+              },
+              {
+                "id": "U_0300",
+                "text": "◌̀"
+              },
+              {
+                "id": "U_0301",
+                "text": "◌́"
+              },
+              {
+                "id": "U_0304",
+                "text": "◌̄"
+              },
+              {
+                "id": "U_0302",
+                "text": "◌̂"
+              },
+              {
+                "id": "U_030C",
+                "text": "◌̌"
+              },
+              {
+                "id": "U_0306",
+                "text": "◌̆"
+              },
+              {
+                "id": "U_030A",
+                "text": "◌̊"
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "key": [
+              {
+                "id": "U_0323",
+                "text": "◌̣"
+              },
+              {
+                "id": "U_0331",
+                "text": "◌̱"
+              },
+              {
+                "id": "U_032E",
+                "text": "◌̮"
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "key": [
+              {
+                "id": "K_LCONTROL",
+                "text": "123",
+                "width": 180,
+                "sp": 1,
+                "nextlayer": "numeric"
+              },
+              {
+                "id": "K_LOPT",
+                "text": "*Menu*",
+                "width": 120,
+                "sp": 1
+              },
+              {
+                "id": "K_SPACE",
+                "text": "",
+                "width": 440
+              },
+              {
+                "id": "K_ENTER",
+                "text": "*Enter*",
+                "width": 140,
+                "sp": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tablet": {
+    "displayUnderlying": false,
+    "fontsize": "1em",
+    "layer": [
+      {
+        "id": "default",
+        "row": [
+          {
+            "id": 1,
+            "key": [
+              {
+                "id": "K_Q",
+                "text": "q"
+              },
+              {
+                "id": "K_W",
+                "text": "w"
+              },
+              {
+                "id": "K_E",
+                "text": "e",
+                "sk": [
+                  {
+                    "text": "ə",
+                    "id": "U_0259"
+                  }
+                ]
+              },
+              {
+                "id": "K_R",
+                "text": "r"
+              },
+              {
+                "id": "K_T",
+                "text": "t",
+                "sk": [
+                  {
+                    "text": "ṭ",
+                    "id": "U_1E6D"
+                  },
+                  {
+                    "text": "ṯ",
+                    "id": "U_1E6F"
+                  },
+                  {
+                    "text": "θ",
+                    "id": "U_03B8"
+                  },
+                  {
+                    "text": "ө",
+                    "id": "U_04E9"
+                  },
+                  {
+                    "text": "Ṭ",
+                    "id": "U_1E6C"
+                  },
+                  {
+                    "text": "Ṯ",
+                    "id": "U_1E6E"
+                  }
+                ]
+              },
+              {
+                "id": "K_Y",
+                "text": "y"
+              },
+              {
+                "id": "K_U",
+                "text": "u",
+                "sk": [
+                  {
+                    "text": "ủ",
+                    "id": "U_1EE7"
+                  }
+                ]
+              },
+              {
+                "id": "K_I",
+                "text": "i",
+                "sk": [
+                  {
+                    "text": "ỉ",
+                    "id": "U_1EC9"
+                  }
+                ]
+              },
+              {
+                "id": "K_O",
+                "text": "o"
+              },
+              {
+                "id": "K_P",
+                "text": "p"
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "key": [
+              {
+                "id": "K_A",
+                "text": "a",
+                "sk": [
+                  {
+                    "text": "ả",
+                    "id": "U_1EA3"
+                  }
+                ]
+              },
+              {
+                "id": "K_S",
+                "text": "s",
+                "sk": [
+                  {
+                    "text": "ś",
+                    "id": "U_015B"
+                  },
+                  {
+                    "text": "ṣ",
+                    "id": "U_1E63"
+                  },
+                  {
+                    "text": "š",
+                    "id": "U_0161"
+                  },
+                  {
+                    "text": "Ś",
+                    "id": "U_015A"
+                  },
+                  {
+                    "text": "Ṣ",
+                    "id": "U_1E62"
+                  },
+                  {
+                    "text": "Š",
+                    "id": "U_0160"
+                  }
+                ]
+              },
+              {
+                "id": "K_D",
+                "text": "d",
+                "sk": [
+                  {
+                    "text": "ð",
+                    "id": "U_00F0"
+                  },
+                  {
+                    "text": "ḏ",
+                    "id": "U_1E0F"
+                  },
+                  {
+                    "text": "Ð",
+                    "id": "U_00D0"
+                  },
+                  {
+                    "text": "Ḏ",
+                    "id": "U_1E0E"
+                  }
+                ]
+              },
+              {
+                "id": "K_F",
+                "text": "f"
+              },
+              {
+                "id": "K_G",
+                "text": "g",
+                "sk": [
+                  {
+                    "text": "ġ",
+                    "id": "U_0121"
+                  },
+                  {
+                    "text": "ģ",
+                    "id": "U_0123"
+                  },
+                  {
+                    "text": "Ġ",
+                    "id": "U_0120"
+                  },
+                  {
+                    "text": "Ģ",
+                    "id": "U_0122"
+                  }
+                ]
+              },
+              {
+                "id": "K_H",
+                "text": "h",
+                "sk": [
+                  {
+                    "text": "ḥ",
+                    "id": "U_1E25"
+                  },
+                  {
+                    "text": "ḫ",
+                    "id": "U_1E2B"
+                  },
+                  {
+                    "text": "Ḥ",
+                    "id": "U_1E24"
+                  },
+                  {
+                    "text": "Ḫ",
+                    "id": "U_1E2A"
+                  }
+                ]
+              },
+              {
+                "id": "K_J",
+                "text": "j"
+              },
+              {
+                "id": "K_K",
+                "text": "k"
+              },
+              {
+                "id": "K_L",
+                "text": "l"
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "key": [
+              {
+                "id": "K_SHIFT",
+                "text": "*Shift*",
+                "width": 120,
+                "sp": 1,
+                "nextlayer": "shift"
+              },
+              {
+                "id": "K_Z",
+                "text": "z",
+                "sk": [
+                  {
+                    "text": "ẓ",
+                    "id": "U_1E93"
+                  },
+                  {
+                    "text": "Ẓ",
+                    "id": "U_1E92"
+                  }
+                ]
+              },
+              {
+                "id": "K_X",
+                "text": "x"
+              },
+              {
+                "id": "K_C",
+                "text": "c"
+              },
+              {
+                "id": "K_V",
+                "text": "v"
+              },
+              {
+                "id": "K_B",
+                "text": "b"
+              },
+              {
+                "id": "K_N",
+                "text": "n"
+              },
+              {
+                "id": "K_M",
+                "text": "m"
+              },
+              {
+                "id": "K_QUOTE",
+                "text": "'",
+                "sk": [
+                  {
+                    "text": "ʔ",
+                    "id": "U_0294"
+                  },
+                  {
+                    "text": "ʕ",
+                    "id": "U_0295"
+                  },
+                  {
+                    "text": "ʾ",
+                    "id": "U_02BE"
+                  },
+                  {
+                    "text": "ʿ",
+                    "id": "U_02BF"
+                  },
+                  {
+                    "text": "ˀ",
+                    "id": "U_02C0"
+                  },
+                  {
+                    "text": "ˁ",
+                    "id": "U_02C1"
+                  }
+                ]
+              },
+              {
+                "id": "K_BKSP",
+                "text": "*BkSp*",
+                "width": 120,
+                "sp": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "key": [
+              {
+                "id": "K_NUMLOCK",
+                "text": "123",
+                "width": 140,
+                "sp": 1,
+                "nextlayer": "numeric"
+              },
+              {
+                "id": "K_LOPT",
+                "text": "*Menu*",
+                "width": 120,
+                "sp": 1
+              },
+              {
+                "id": "K_SPACE",
+                "text": "",
+                "width": 520
+              },
+              {
+                "id": "K_PERIOD",
+                "text": ".",
+                "width": 100,
+                "sk": [
+                  {
+                    "text": ",",
+                    "id": "U_002C"
+                  },
+                  {
+                    "text": "?",
+                    "id": "U_003F"
+                  },
+                  {
+                    "text": "!",
+                    "id": "U_0021"
+                  }
+                ]
+              },
+              {
+                "id": "K_ENTER",
+                "text": "*Enter*",
+                "width": 140,
+                "sp": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shift",
+        "row": [
+          {
+            "id": 1,
+            "key": [
+              {
+                "id": "K_Q",
+                "text": "Q",
+                "layer": "default"
+              },
+              {
+                "id": "K_W",
+                "text": "W",
+                "layer": "default"
+              },
+              {
+                "id": "K_E",
+                "text": "E",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ə",
+                    "id": "U_0259"
+                  }
+                ]
+              },
+              {
+                "id": "K_R",
+                "text": "R",
+                "layer": "default"
+              },
+              {
+                "id": "K_T",
+                "text": "T",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ṭ",
+                    "id": "U_1E6D"
+                  },
+                  {
+                    "text": "ṯ",
+                    "id": "U_1E6F"
+                  },
+                  {
+                    "text": "θ",
+                    "id": "U_03B8"
+                  },
+                  {
+                    "text": "ө",
+                    "id": "U_04E9"
+                  },
+                  {
+                    "text": "Ṭ",
+                    "id": "U_1E6C"
+                  },
+                  {
+                    "text": "Ṯ",
+                    "id": "U_1E6E"
+                  }
+                ]
+              },
+              {
+                "id": "K_Y",
+                "text": "Y",
+                "layer": "default"
+              },
+              {
+                "id": "K_U",
+                "text": "U",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ủ",
+                    "id": "U_1EE7"
+                  }
+                ]
+              },
+              {
+                "id": "K_I",
+                "text": "I",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ỉ",
+                    "id": "U_1EC9"
+                  }
+                ]
+              },
+              {
+                "id": "K_O",
+                "text": "O",
+                "layer": "default"
+              },
+              {
+                "id": "K_P",
+                "text": "P",
+                "layer": "default"
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "key": [
+              {
+                "id": "K_A",
+                "text": "A",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ả",
+                    "id": "U_1EA3"
+                  }
+                ]
+              },
+              {
+                "id": "K_S",
+                "text": "S",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ś",
+                    "id": "U_015B"
+                  },
+                  {
+                    "text": "ṣ",
+                    "id": "U_1E63"
+                  },
+                  {
+                    "text": "š",
+                    "id": "U_0161"
+                  },
+                  {
+                    "text": "Ś",
+                    "id": "U_015A"
+                  },
+                  {
+                    "text": "Ṣ",
+                    "id": "U_1E62"
+                  },
+                  {
+                    "text": "Š",
+                    "id": "U_0160"
+                  }
+                ]
+              },
+              {
+                "id": "K_D",
+                "text": "D",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ð",
+                    "id": "U_00F0"
+                  },
+                  {
+                    "text": "ḏ",
+                    "id": "U_1E0F"
+                  },
+                  {
+                    "text": "Ð",
+                    "id": "U_00D0"
+                  },
+                  {
+                    "text": "Ḏ",
+                    "id": "U_1E0E"
+                  }
+                ]
+              },
+              {
+                "id": "K_F",
+                "text": "F",
+                "layer": "default"
+              },
+              {
+                "id": "K_G",
+                "text": "G",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ġ",
+                    "id": "U_0121"
+                  },
+                  {
+                    "text": "ģ",
+                    "id": "U_0123"
+                  },
+                  {
+                    "text": "Ġ",
+                    "id": "U_0120"
+                  },
+                  {
+                    "text": "Ģ",
+                    "id": "U_0122"
+                  }
+                ]
+              },
+              {
+                "id": "K_H",
+                "text": "H",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ḥ",
+                    "id": "U_1E25"
+                  },
+                  {
+                    "text": "ḫ",
+                    "id": "U_1E2B"
+                  },
+                  {
+                    "text": "Ḥ",
+                    "id": "U_1E24"
+                  },
+                  {
+                    "text": "Ḫ",
+                    "id": "U_1E2A"
+                  }
+                ]
+              },
+              {
+                "id": "K_J",
+                "text": "J",
+                "layer": "default"
+              },
+              {
+                "id": "K_K",
+                "text": "K",
+                "layer": "default"
+              },
+              {
+                "id": "K_L",
+                "text": "L",
+                "layer": "default"
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "key": [
+              {
+                "id": "K_SHIFT",
+                "text": "*Shift*",
+                "width": 120,
+                "sp": 2,
+                "nextlayer": "default"
+              },
+              {
+                "id": "K_Z",
+                "text": "Z",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ẓ",
+                    "id": "U_1E93"
+                  },
+                  {
+                    "text": "Ẓ",
+                    "id": "U_1E92"
+                  }
+                ]
+              },
+              {
+                "id": "K_X",
+                "text": "X",
+                "layer": "default"
+              },
+              {
+                "id": "K_C",
+                "text": "C",
+                "layer": "default"
+              },
+              {
+                "id": "K_V",
+                "text": "V",
+                "layer": "default"
+              },
+              {
+                "id": "K_B",
+                "text": "B",
+                "layer": "default"
+              },
+              {
+                "id": "K_N",
+                "text": "N",
+                "layer": "default"
+              },
+              {
+                "id": "K_M",
+                "text": "M",
+                "layer": "default"
+              },
+              {
+                "id": "K_QUOTE",
+                "text": "\"",
+                "layer": "default",
+                "sk": [
+                  {
+                    "text": "ʔ",
+                    "id": "U_0294"
+                  },
+                  {
+                    "text": "ʕ",
+                    "id": "U_0295"
+                  },
+                  {
+                    "text": "ʾ",
+                    "id": "U_02BE"
+                  },
+                  {
+                    "text": "ʿ",
+                    "id": "U_02BF"
+                  },
+                  {
+                    "text": "ˀ",
+                    "id": "U_02C0"
+                  },
+                  {
+                    "text": "ˁ",
+                    "id": "U_02C1"
+                  }
+                ]
+              },
+              {
+                "id": "K_BKSP",
+                "text": "*BkSp*",
+                "width": 120,
+                "sp": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "key": [
+              {
+                "id": "K_NUMLOCK",
+                "text": "123",
+                "width": 140,
+                "sp": 1,
+                "nextlayer": "numeric"
+              },
+              {
+                "id": "K_LOPT",
+                "text": "*Menu*",
+                "width": 120,
+                "sp": 1
+              },
+              {
+                "id": "K_SPACE",
+                "text": "",
+                "width": 520
+              },
+              {
+                "id": "K_PERIOD",
+                "text": ".",
+                "width": 100,
+                "sk": [
+                  {
+                    "text": ",",
+                    "id": "U_002C"
+                  },
+                  {
+                    "text": "?",
+                    "id": "U_003F"
+                  },
+                  {
+                    "text": "!",
+                    "id": "U_0021"
+                  }
+                ]
+              },
+              {
+                "id": "K_ENTER",
+                "text": "*Enter*",
+                "width": 140,
+                "sp": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "numeric",
+        "row": [
+          {
+            "id": 1,
+            "key": [
+              {
+                "id": "U_0031",
+                "text": "1"
+              },
+              {
+                "id": "U_0032",
+                "text": "2"
+              },
+              {
+                "id": "U_0033",
+                "text": "3"
+              },
+              {
+                "id": "U_0034",
+                "text": "4"
+              },
+              {
+                "id": "U_0035",
+                "text": "5"
+              },
+              {
+                "id": "U_0036",
+                "text": "6"
+              },
+              {
+                "id": "U_0037",
+                "text": "7"
+              },
+              {
+                "id": "U_0038",
+                "text": "8"
+              },
+              {
+                "id": "U_0039",
+                "text": "9"
+              },
+              {
+                "id": "U_0030",
+                "text": "0"
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "key": [
+              {
+                "id": "U_0040",
+                "text": "@"
+              },
+              {
+                "id": "U_0023",
+                "text": "#"
+              },
+              {
+                "id": "U_0024",
+                "text": "$"
+              },
+              {
+                "id": "U_0025",
+                "text": "%"
+              },
+              {
+                "id": "U_0026",
+                "text": "&"
+              },
+              {
+                "id": "U_002B",
+                "text": "+"
+              },
+              {
+                "id": "U_002D",
+                "text": "-"
+              },
+              {
+                "id": "U_002A",
+                "text": "*"
+              },
+              {
+                "id": "U_002F",
+                "text": "/"
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "key": [
+              {
+                "id": "K_SYMBOLS",
+                "text": "ABC",
+                "width": 120,
+                "sp": 1,
+                "nextlayer": "default"
+              },
+              {
+                "id": "U_0028",
+                "text": "("
+              },
+              {
+                "id": "U_0029",
+                "text": ")"
+              },
+              {
+                "id": "U_005B",
+                "text": "["
+              },
+              {
+                "id": "U_005D",
+                "text": "]"
+              },
+              {
+                "id": "U_007B",
+                "text": "{"
+              },
+              {
+                "id": "U_007D",
+                "text": "}"
+              },
+              {
+                "id": "U_003C",
+                "text": "<"
+              },
+              {
+                "id": "U_003E",
+                "text": ">"
+              },
+              {
+                "id": "K_BKSP",
+                "text": "*BkSp*",
+                "width": 120,
+                "sp": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "key": [
+              {
+                "id": "U_002E",
+                "text": "."
+              },
+              {
+                "id": "U_002C",
+                "text": ","
+              },
+              {
+                "id": "U_003A",
+                "text": ":"
+              },
+              {
+                "id": "U_003B",
+                "text": ";"
+              },
+              {
+                "id": "U_0021",
+                "text": "!"
+              },
+              {
+                "id": "U_003F",
+                "text": "?"
+              },
+              {
+                "id": "U_003D",
+                "text": "="
+              },
+              {
+                "id": "U_005F",
+                "text": "_"
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "key": [
+              {
+                "id": "K_LCONTROL",
+                "text": "marks",
+                "width": 180,
+                "sp": 1,
+                "nextlayer": "marks"
+              },
+              {
+                "id": "K_LOPT",
+                "text": "*Menu*",
+                "width": 120,
+                "sp": 1
+              },
+              {
+                "id": "K_SPACE",
+                "text": "",
+                "width": 440
+              },
+              {
+                "id": "K_ENTER",
+                "text": "*Enter*",
+                "width": 140,
+                "sp": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "marks",
+        "row": [
+          {
+            "id": 1,
+            "key": [
+              {
+                "id": "U_1EA3",
+                "text": "ả"
+              },
+              {
+                "id": "U_1EC9",
+                "text": "ỉ"
+              },
+              {
+                "id": "U_1EE7",
+                "text": "ủ"
+              },
+              {
+                "id": "U_0259",
+                "text": "ə"
+              },
+              {
+                "id": "U_0294",
+                "text": "ʔ"
+              },
+              {
+                "id": "U_0295",
+                "text": "ʕ"
+              },
+              {
+                "id": "U_02BE",
+                "text": "ʾ"
+              },
+              {
+                "id": "U_02BF",
+                "text": "ʿ"
+              },
+              {
+                "id": "U_02C0",
+                "text": "ˀ"
+              },
+              {
+                "id": "U_02C1",
+                "text": "ˁ"
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "key": [
+              {
+                "id": "U_00F0",
+                "text": "ð"
+              },
+              {
+                "id": "U_1E0F",
+                "text": "ḏ"
+              },
+              {
+                "id": "U_0121",
+                "text": "ġ"
+              },
+              {
+                "id": "U_0123",
+                "text": "ģ"
+              },
+              {
+                "id": "U_1E25",
+                "text": "ḥ"
+              },
+              {
+                "id": "U_1E2B",
+                "text": "ḫ"
+              },
+              {
+                "id": "U_015B",
+                "text": "ś"
+              },
+              {
+                "id": "U_1E63",
+                "text": "ṣ"
+              },
+              {
+                "id": "U_0161",
+                "text": "š"
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "key": [
+              {
+                "id": "K_SYMBOLS",
+                "text": "ABC",
+                "width": 120,
+                "sp": 1,
+                "nextlayer": "default"
+              },
+              {
+                "id": "U_1E6D",
+                "text": "ṭ"
+              },
+              {
+                "id": "U_1E6F",
+                "text": "ṯ"
+              },
+              {
+                "id": "U_04E9",
+                "text": "ө"
+              },
+              {
+                "id": "U_03B8",
+                "text": "θ"
+              },
+              {
+                "id": "U_1E93",
+                "text": "ẓ"
+              },
+              {
+                "id": "U_2E22",
+                "text": "⸢"
+              },
+              {
+                "id": "U_2E23",
+                "text": "⸣"
+              },
+              {
+                "id": "K_BKSP",
+                "text": "*BkSp*",
+                "width": 120,
+                "sp": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "key": [
+              {
+                "id": "U_0357",
+                "text": "◌͗"
+              },
+              {
+                "id": "U_0351",
+                "text": "◌͑"
+              },
+              {
+                "id": "U_0300",
+                "text": "◌̀"
+              },
+              {
+                "id": "U_0301",
+                "text": "◌́"
+              },
+              {
+                "id": "U_0304",
+                "text": "◌̄"
+              },
+              {
+                "id": "U_0302",
+                "text": "◌̂"
+              },
+              {
+                "id": "U_030C",
+                "text": "◌̌"
+              },
+              {
+                "id": "U_0306",
+                "text": "◌̆"
+              },
+              {
+                "id": "U_030A",
+                "text": "◌̊"
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "key": [
+              {
+                "id": "U_0323",
+                "text": "◌̣"
+              },
+              {
+                "id": "U_0331",
+                "text": "◌̱"
+              },
+              {
+                "id": "U_032E",
+                "text": "◌̮"
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "key": [
+              {
+                "id": "K_LCONTROL",
+                "text": "123",
+                "width": 180,
+                "sp": 1,
+                "nextlayer": "numeric"
+              },
+              {
+                "id": "K_LOPT",
+                "text": "*Menu*",
+                "width": 120,
+                "sp": 1
+              },
+              {
+                "id": "K_SPACE",
+                "text": "",
+                "width": 440
+              },
+              {
+                "id": "K_ENTER",
+                "text": "*Enter*",
+                "width": 140,
+                "sp": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

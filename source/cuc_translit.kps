@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package>
+  <System>
+    <FileVersion>7.0</FileVersion>
+  </System>
+  <Options>
+    <ReadMeFile>readme.htm</ReadMeFile>
+    <WelcomeFile>welcome/welcome.htm</WelcomeFile>
+    <FollowKeyboardVersion/>
+  </Options>
+  <Info>
+    <Name URL="">CUC Transliteration</Name>
+    <Copyright URL="">MIT</Copyright>
+    <Author URL="">CUC project</Author>
+    <Version URL="">1.0.0</Version>
+    <Description URL="">ASCII keyboard with long-press access to Ugaritic transliteration and editorial characters used in CUC review.</Description>
+  </Info>
+  <Files>
+    <File>
+      <Name>../build/cuc_translit.js</Name>
+      <Description>Keyboard CUC Transliteration</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.js</FileType>
+    </File>
+    <File>
+      <Name>readme.htm</Name>
+      <Description>Readme</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.htm</FileType>
+    </File>
+    <File>
+      <Name>welcome/welcome.htm</Name>
+      <Description>Welcome</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.htm</FileType>
+    </File>
+  </Files>
+  <Keyboards>
+    <Keyboard>
+      <ID>cuc_translit</ID>
+      <Languages>
+        <Language ID="en">English</Language>
+      </Languages>
+    </Keyboard>
+  </Keyboards>
+  <Strings/>
+</Package>
