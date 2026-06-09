@@ -11,7 +11,8 @@ from typing import Iterable
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "source"
 KEYBOARD_ID = "ugaritic_translit"
-KEYBOARD_NAME = "Ugaritic Transliteration Keyboard"
+KEYBOARD_NAME = "Transliteration"
+PACKAGE_NAME = "Ugaritic Transliteration Keyboard"
 VERSION = "1.0.0"
 FONT_STACK = 'Calibri, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif'
 FIXED_CUSTOM_IDS = {"\t": "U_E000"}
@@ -32,6 +33,67 @@ VOWEL_VARIANTS = {
     "V": ["V\u0306", "V\u0304", "V\u0304\u0306", "V\u0302", "V\u030c"],
 }
 
+CUNEIFORM_BY_TRANSLIT = {
+    "ả": "𐎀",
+    "b": "𐎁",
+    "g": "𐎂",
+    "ḫ": "𐎃",
+    "d": "𐎄",
+    "h": "𐎅",
+    "w": "𐎆",
+    "z": "𐎇",
+    "ḥ": "𐎈",
+    "ṭ": "𐎉",
+    "y": "𐎊",
+    "k": "𐎋",
+    "š": "𐎌",
+    "l": "𐎍",
+    "m": "𐎎",
+    "ḏ": "𐎏",
+    "n": "𐎐",
+    "ẓ": "𐎑",
+    "s": "𐎒",
+    "ʕ": "𐎓",
+    "p": "𐎔",
+    "ṣ": "𐎕",
+    "q": "𐎖",
+    "r": "𐎗",
+    "ṯ": "𐎘",
+    "ġ": "𐎙",
+    "t": "𐎚",
+    "ỉ": "𐎛",
+    "ủ": "𐎜",
+    "ś": "𐎝",
+    ".": "𐎟",
+}
+
+CUNEIFORM_AFTER = {
+    **CUNEIFORM_BY_TRANSLIT,
+    "Ḫ": "𐎃",
+    "Ḥ": "𐎈",
+    "Ṭ": "𐎉",
+    "Š": "𐎌",
+    "Ḏ": "𐎏",
+    "Ẓ": "𐎑",
+    "Ṣ": "𐎕",
+    "Ṯ": "𐎘",
+    "Ġ": "𐎙",
+    "Ś": "𐎝",
+}
+
+
+def with_cuneiform(options: list[str], *, base: str | None = None) -> list[str]:
+    result = []
+    if base is not None:
+        result.append(CUNEIFORM_BY_TRANSLIT[base])
+    for option in options:
+        result.append(option)
+        sign = CUNEIFORM_AFTER.get(option)
+        if sign is not None:
+            result.append(sign)
+    return result
+
+
 SPECIALS = [
     "ả",
     "ỉ",
@@ -50,6 +112,7 @@ SPECIALS = [
     "s\u0300",
     "Ø",
     "ø",
+    *CUNEIFORM_BY_TRANSLIT.values(),
     "ʔ",
     "ʕ",
     "ʾ",
@@ -143,64 +206,80 @@ KEY_LABELS = {
 }
 
 LONGPRESS = {
-    "K_A": ["ả", *VOWEL_VARIANTS["a"]],
+    "K_Q": with_cuneiform([], base="q"),
+    "K_W": with_cuneiform([], base="w"),
+    "K_A": with_cuneiform(["ả", *VOWEL_VARIANTS["a"]]),
     "K_E": ["ə", *VOWEL_VARIANTS["e"]],
-    "K_I": ["ỉ", *VOWEL_VARIANTS["i"]],
+    "K_R": with_cuneiform([], base="r"),
+    "K_Y": with_cuneiform([], base="y"),
+    "K_I": with_cuneiform(["ỉ", *VOWEL_VARIANTS["i"]]),
     "K_O": [*VOWEL_VARIANTS["o"]],
-    "K_U": ["ủ", *VOWEL_VARIANTS["u"]],
+    "K_U": with_cuneiform(["ủ", *VOWEL_VARIANTS["u"]]),
     "K_V": [*VOWEL_VARIANTS["v"]],
-    "K_B": ["b\u0331"],
-    "K_D": ["ð", "ḏ"],
-    "K_G": ["ġ", "ģ", "g\u0304"],
-    "K_H": ["ḥ", "ḫ"],
-    "K_K": ["k\u0331"],
-    "K_P": ["p\u0304"],
-    "K_S": ["ś", "ṣ", "š", "s\u0300"],
-    "K_T": ["ṭ", "ṯ", "θ", "ө", "ŧ"],
-    "K_Z": ["ẓ", "ž"],
+    "K_B": with_cuneiform(["b\u0331"], base="b"),
+    "K_D": with_cuneiform(["ð", "ḏ"], base="d"),
+    "K_G": with_cuneiform(["ġ", "ģ", "g\u0304"], base="g"),
+    "K_H": with_cuneiform(["ḥ", "ḫ"], base="h"),
+    "K_K": with_cuneiform(["k\u0331"], base="k"),
+    "K_L": with_cuneiform([], base="l"),
+    "K_M": with_cuneiform([], base="m"),
+    "K_N": with_cuneiform([], base="n"),
+    "K_P": with_cuneiform(["p\u0304"], base="p"),
+    "K_S": with_cuneiform(["ś", "ṣ", "š", "s\u0300"], base="s"),
+    "K_T": with_cuneiform(["ṭ", "ṯ", "θ", "ө", "ŧ"], base="t"),
+    "K_Z": with_cuneiform(["ẓ", "ž"], base="z"),
     "U_0294": ["ʾ", "ˀ", "'"],
-    "U_0295": ["ʿ", "ˁ", "`"],
+    "U_0295": with_cuneiform(["ʿ", "ˁ", "`"], base="ʕ"),
+    "U_002E": with_cuneiform([], base="."),
     "U_003C": ["⟨"],
     "U_003E": ["⟩"],
 }
 
 SHIFT_LONGPRESS = {
-    "U_0041": [*VOWEL_VARIANTS["A"]],
-    "U_0042": ["B\u0331"],
+    "U_0041": ["𐎀", *VOWEL_VARIANTS["A"]],
+    "U_0042": with_cuneiform(["B\u0331"], base="b"),
     "U_0045": [*VOWEL_VARIANTS["E"]],
-    "U_0044": ["Ð", "Ḏ"],
-    "U_0047": ["Ġ", "Ģ", "G\u0304"],
-    "U_0048": ["Ḥ", "Ḫ"],
-    "U_0049": [*VOWEL_VARIANTS["I"]],
-    "U_004B": ["K\u0331"],
+    "U_0044": with_cuneiform(["Ð", "Ḏ"], base="d"),
+    "U_0047": with_cuneiform(["Ġ", "Ģ", "G\u0304"], base="g"),
+    "U_0048": with_cuneiform(["Ḥ", "Ḫ"], base="h"),
+    "U_0049": ["𐎛", *VOWEL_VARIANTS["I"]],
+    "U_004B": with_cuneiform(["K\u0331"], base="k"),
+    "U_004C": with_cuneiform([], base="l"),
+    "U_004D": with_cuneiform([], base="m"),
+    "U_004E": with_cuneiform([], base="n"),
     "U_004F": [*VOWEL_VARIANTS["O"]],
-    "U_0050": ["P\u0304"],
-    "U_0053": ["Ś", "Ṣ", "Š", "S\u0300"],
-    "U_0054": ["Ṭ", "Ṯ", "Ŧ"],
-    "U_0055": [*VOWEL_VARIANTS["U"]],
+    "U_0050": with_cuneiform(["P\u0304"], base="p"),
+    "U_0051": with_cuneiform([], base="q"),
+    "U_0052": with_cuneiform([], base="r"),
+    "U_0053": with_cuneiform(["Ś", "Ṣ", "Š", "S\u0300"], base="s"),
+    "U_0054": with_cuneiform(["Ṭ", "Ṯ", "Ŧ"], base="t"),
+    "U_0055": ["𐎜", *VOWEL_VARIANTS["U"]],
     "U_0056": [*VOWEL_VARIANTS["V"]],
-    "U_005A": ["Ẓ", "Ž"],
+    "U_0057": with_cuneiform([], base="w"),
+    "U_0059": with_cuneiform([], base="y"),
+    "U_005A": with_cuneiform(["Ẓ", "Ž"], base="z"),
     "U_02BE": ["ʔ", "ˀ", "'"],
-    "U_02BF": ["ʕ", "ˁ", "`"],
+    "U_02BF": with_cuneiform(["ʕ", "ˁ", "`"]),
+    "U_002E": with_cuneiform([], base="."),
     "U_003C": ["⟨"],
     "U_003E": ["⟩"],
 }
 
 PHONE_ROWS = [
-    [("K_Q", "q"), ("K_W", "w"), ("K_E", "e"), ("K_R", "r"), ("K_T", "t"), ("K_Y", "y"), ("K_U", "u"), ("K_I", "i"), ("K_O", "o"), ("K_P", "p")],
+    [("U_E000", "\t"), ("K_Q", "q"), ("K_W", "w"), ("K_E", "e"), ("K_R", "r"), ("K_T", "t"), ("K_Y", "y"), ("K_U", "u"), ("K_I", "i"), ("K_O", "o"), ("K_P", "p")],
     [("K_A", "a"), ("K_S", "s"), ("K_D", "d"), ("K_F", "f"), ("K_G", "g"), ("K_H", "h"), ("K_J", "j"), ("K_K", "k"), ("K_L", "l"), ("U_0294", "ʔ"), ("U_00F8", "ø")],
     [("K_Z", "z"), ("K_X", "x"), ("K_C", "c"), ("K_V", "v"), ("K_B", "b"), ("K_N", "n"), ("K_M", "m"), ("U_0295", "ʕ")],
 ]
 
 SHIFT_ROWS = [
-    [("K_Q", "Q"), ("K_W", "W"), ("K_E", "E"), ("K_R", "R"), ("K_T", "T"), ("K_Y", "Y"), ("K_U", "U"), ("K_I", "I"), ("K_O", "O"), ("K_P", "P")],
+    [("U_E000", "\t"), ("K_Q", "Q"), ("K_W", "W"), ("K_E", "E"), ("K_R", "R"), ("K_T", "T"), ("K_Y", "Y"), ("K_U", "U"), ("K_I", "I"), ("K_O", "O"), ("K_P", "P")],
     [("K_A", "A"), ("K_S", "S"), ("K_D", "D"), ("K_F", "F"), ("K_G", "G"), ("K_H", "H"), ("K_J", "J"), ("K_K", "K"), ("K_L", "L"), ("U_02BE", "ʾ"), ("U_00D8", "Ø")],
     [("K_Z", "Z"), ("K_X", "X"), ("K_C", "C"), ("K_V", "V"), ("K_B", "B"), ("K_N", "N"), ("K_M", "M"), ("U_02BF", "ʿ")],
 ]
 
 NUMERIC_ROWS = [
     list("1234567890"),
-    ["\t", *list("@#$%&+-*/"), "√"],
+    [*list("@#$%&+-*/"), "√"],
     ["(", ")", "[", "]", "{", "}", "⸢", "⸣"],
     [".", ",", ":", ";", "!", "?", "=", "_", "<", ">"],
 ]
@@ -470,7 +549,7 @@ def write_package_source() -> None:
     <FollowKeyboardVersion/>
   </Options>
   <Info>
-    <Name URL="">{KEYBOARD_NAME}</Name>
+    <Name URL="">{PACKAGE_NAME}</Name>
     <Copyright URL="">MIT</Copyright>
     <Author URL="">Ugaritic transliteration project</Author>
     <Version URL="">{VERSION}</Version>
@@ -479,7 +558,7 @@ def write_package_source() -> None:
   <Files>
     <File>
       <Name>../build/{KEYBOARD_ID}.js</Name>
-      <Description>Keyboard {KEYBOARD_NAME}</Description>
+      <Description>Keyboard {PACKAGE_NAME}</Description>
       <CopyLocation>0</CopyLocation>
       <FileType>.js</FileType>
     </File>
@@ -511,24 +590,24 @@ def write_package_source() -> None:
 
 
 def write_docs() -> None:
-    readme = """<!doctype html>
+    readme = f"""<!doctype html>
 <html>
-<head><meta charset="utf-8"><title>Ugaritic Transliteration Keyboard</title></head>
+<head><meta charset="utf-8"><title>{PACKAGE_NAME}</title></head>
 <body>
-<h1>Ugaritic Transliteration Keyboard</h1>
+<h1>{PACKAGE_NAME}</h1>
 <p>Type normal ASCII on the main keyboard. Shifted letter keys output capital ASCII letters.</p>
 <p>Long-press common base letters for transliteration characters. Shift first, then long-press the capital base letter for capital transliteration characters.</p>
 <p>The main layer includes ʔ, ʕ, and ø. Long-press ʔ and ʕ for related aleph and ayin marks.</p>
-<p>Tap <b>123</b> for punctuation, Tab, √, and editorial brackets. The bracket keys labeled ⌜ and ⌝ output ⸢ and ⸣.</p>
+<p>Tap <b>123</b> for punctuation, √, and editorial brackets. The bracket keys labeled ⌜ and ⌝ output ⸢ and ⸣.</p>
 <p>Tap <b>diac</b> for combining marks. Combining marks output the mark itself; the dotted circle is shown only as a key label. Tap <b>ABC</b> to return to the main keyboard.</p>
 </body>
 </html>
 """
-    welcome = """<!doctype html>
+    welcome = f"""<!doctype html>
 <html>
-<head><meta charset="utf-8"><title>Ugaritic Transliteration Keyboard</title></head>
+<head><meta charset="utf-8"><title>{PACKAGE_NAME}</title></head>
 <body>
-<h1>Ugaritic Transliteration Keyboard</h1>
+<h1>{PACKAGE_NAME}</h1>
 <p>Installed. Use long-press variants on ASCII keys. Tap 123 → diac for combining marks.</p>
 </body>
 </html>
@@ -540,7 +619,7 @@ def write_docs() -> None:
 def write_project_readme() -> None:
     text = f"""# semitic-keyman
 
-Keyman keyboard source for the **{KEYBOARD_NAME}** package for iOS/Android/Web touch keyboards.
+Keyman keyboard source for the **{PACKAGE_NAME}** package for iOS/Android/Web touch keyboards.
 
 The installable iOS package is:
 
@@ -567,10 +646,11 @@ Install it on iPhone by opening the `.kmp` file with the Keyman app, or from Key
 ## Layout
 
 - Language: Ugaritic (`uga`).
-- Main layer: normal ASCII letters, plus visible `ʔ`, `ʕ`, and `ø`.
+- Spacebar label: `Ugaritic - Transliteration`.
+- Main layer: normal ASCII letters, plus visible `Tab`, `ʔ`, `ʕ`, and `ø`.
 - Shift layer: capital ASCII letters; shifted `.` outputs `>`, shifted `ʔ` outputs `ʾ`, and shifted `ʕ` outputs `ʿ`.
 - Long-press: transliteration characters, including vowel variants, capital variants from shifted base letters, `v`/`V` placeholder-vowel variants, `ᵥ`, `Ŧ/ŧ`, `Ž/ž`, `S̀/s̀`, bracket variants `⟨` / `⟩`, and `ḇ ḡ ḵ p̄` plus `Ḇ Ḡ Ḵ P̄`.
-- `123`: ASCII numbers, punctuation, `Tab`, `√`, and editorial brackets `⸢` / `⸣`.
+- `123`: ASCII numbers, punctuation, `√`, and editorial brackets `⸢` / `⸣`.
 - `diac`: combining marks, with an `ABC` key to return to the main layer.
 
 The layout requests Calibri first and falls back to the iOS system font stack. Combining-mark keys display a dotted circle, but output only the combining mark. The bracket keys are labeled `⌜` and `⌝` for font compatibility, but output `⸢` and `⸣`.
