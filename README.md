@@ -35,3 +35,19 @@ Install it on iPhone by opening the `.kmp` file with the Keyman app, or from Key
 - `diac`: combining marks, with an `ABC` key to return to the main layer.
 
 The layout requests Calibri first and falls back to the iOS system font stack. Combining-mark keys display a dotted circle, but output only the combining mark. The bracket keys are labeled `⌜` and `⌝` for font compatibility, but output `⸢` and `⸣`.
+
+## Screenshots
+
+These iOS screenshots show the installed keyboard in Keyman and the main long-press surfaces.
+
+| View | Screenshot |
+| --- | --- |
+| Main ABC layer with cuneiform and transliteration variants under `h`. | ![ABC layer h long-press variants](docs/screenshots/abc-h-longpress.jpg) |
+| `v` long-press variants, including vowel-placeholder diacritics and subscript `ᵥ`. | ![ABC layer v long-press variants](docs/screenshots/abc-v-longpress.jpg) |
+| `ʕ` long-press variants on the main ABC layer. | ![ABC layer ayin long-press variants](docs/screenshots/abc-ayin-longpress.jpg) |
+| `u` long-press variants with the cuneiform sign and vowel diacritics. | ![ABC layer u long-press variants](docs/screenshots/abc-u-longpress.jpg) |
+| `e` long-press variants with schwa and vowel diacritics. | ![ABC layer e long-press variants](docs/screenshots/abc-e-longpress.jpg) |
+| `123` layer long-press for angle bracket variants. | ![Numeric layer angle bracket long-press](docs/screenshots/numeric-angle-longpress.jpg) |
+| Full `123` layer with punctuation, `√`, editorial brackets, and the `diac` key. | ![Numeric layer layout](docs/screenshots/numeric-layout.jpg) |
+| Diacritics layer with combining mark keys and `ABC` / `123` navigation. | ![Diacritics layer layout](docs/screenshots/diacritics-layout.jpg) |
+| iOS Settings entry showing Keyman as the installed keyboard container. | ![iOS Keyman keyboard entry](docs/screenshots/ios-keyman-keyboard-entry.jpg) |
