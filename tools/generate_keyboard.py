@@ -24,13 +24,28 @@ VOWEL_VARIANTS = {
     "i": ["ĭ", "ī", "ī\u0306", "î", "ǐ"],
     "o": ["ŏ", "ō", "ō\u0306", "ô", "ǒ"],
     "u": ["ŭ", "ū", "ū\u0306", "û", "ǔ"],
-    "v": ["v\u0306", "v\u0304", "v\u0304\u0306", "v\u0302", "v\u030c", "ᵥ"],
+    "v": ["v\u0357", "v\u0306", "v\u0304", "v\u0304\u0306", "v\u0302", "v\u030c", "ᵥ"],
     "A": ["Ă", "Ā", "Ā\u0306", "Â", "Ǎ"],
     "E": ["Ĕ", "Ē", "Ē\u0306", "Ê", "Ě"],
     "I": ["Ĭ", "Ī", "Ī\u0306", "Î", "Ǐ"],
     "O": ["Ŏ", "Ō", "Ō\u0306", "Ô", "Ǒ"],
     "U": ["Ŭ", "Ū", "Ū\u0306", "Û", "Ǔ"],
-    "V": ["V\u0306", "V\u0304", "V\u0304\u0306", "V\u0302", "V\u030c"],
+    "V": ["V\u0357", "V\u0306", "V\u0304", "V\u0304\u0306", "V\u0302", "V\u030c"],
+}
+
+NON_PUA_CUSTOM_IDS = {
+    "v\u0357": "T_V_LOW_0357",
+    "v\u0306": "T_V_LOW_0306",
+    "v\u0304": "T_V_LOW_0304",
+    "v\u0304\u0306": "T_V_LOW_0304_0306",
+    "v\u0302": "T_V_LOW_0302",
+    "v\u030c": "T_V_LOW_030C",
+    "V\u0357": "T_V_CAP_0357",
+    "V\u0306": "T_V_CAP_0306",
+    "V\u0304": "T_V_CAP_0304",
+    "V\u0304\u0306": "T_V_CAP_0304_0306",
+    "V\u0302": "T_V_CAP_0302",
+    "V\u030c": "T_V_CAP_030C",
 }
 
 CUNEIFORM_BY_TRANSLIT = {
@@ -217,7 +232,7 @@ LONGPRESS = {
     "K_U": with_cuneiform(["ủ", *VOWEL_VARIANTS["u"]]),
     "K_V": [*VOWEL_VARIANTS["v"]],
     "K_B": with_cuneiform(["b\u0331"], base="b"),
-    "K_D": with_cuneiform(["ð", "ḏ"], base="d"),
+    "K_D": with_cuneiform(["ḏ", "ð"], base="d"),
     "K_G": with_cuneiform(["ġ", "ģ", "g\u0304"], base="g"),
     "K_H": with_cuneiform(["ḥ", "ḫ"], base="h"),
     "K_K": with_cuneiform(["k\u0331"], base="k"),
@@ -239,7 +254,7 @@ SHIFT_LONGPRESS = {
     "U_0041": ["𐎀", *VOWEL_VARIANTS["A"]],
     "U_0042": with_cuneiform(["B\u0331"], base="b"),
     "U_0045": [*VOWEL_VARIANTS["E"]],
-    "U_0044": with_cuneiform(["Ð", "Ḏ"], base="d"),
+    "U_0044": with_cuneiform(["Ḏ", "Ð"], base="d"),
     "U_0047": with_cuneiform(["Ġ", "Ģ", "G\u0304"], base="g"),
     "U_0048": with_cuneiform(["Ḥ", "Ḫ"], base="h"),
     "U_0049": ["𐎛", *VOWEL_VARIANTS["I"]],
@@ -307,6 +322,7 @@ CUSTOM_IDS: dict[str, str] = {
         text: f"U_{0xE100 + index:04X}"
         for index, text in enumerate(sorted(MULTI_OUTPUTS))
     },
+    **NON_PUA_CUSTOM_IDS,
 }
 
 
