@@ -39,7 +39,7 @@
     <Keyboard>
       <ID>ugaritic_translit</ID>
       <Languages>
-        <Language ID="en">English</Language>
+        <Language ID="uga">Ugaritic</Language>
       </Languages>
     </Keyboard>
   </Keyboards>

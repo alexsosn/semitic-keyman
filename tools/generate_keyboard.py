@@ -14,13 +14,42 @@ KEYBOARD_ID = "ugaritic_translit"
 KEYBOARD_NAME = "Ugaritic Transliteration Keyboard"
 VERSION = "1.0.0"
 FONT_STACK = 'Calibri, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif'
+FIXED_CUSTOM_IDS = {"\t": "U_E000"}
 
+
+VOWEL_VARIANTS = {
+    "a": ["ă", "ā", "ā\u0306", "â", "ǎ"],
+    "e": ["ĕ", "ē", "ē\u0306", "ê", "ě"],
+    "i": ["ĭ", "ī", "ī\u0306", "î", "ǐ"],
+    "o": ["ŏ", "ō", "ō\u0306", "ô", "ǒ"],
+    "u": ["ŭ", "ū", "ū\u0306", "û", "ǔ"],
+    "v": ["v\u0306", "v\u0304", "v\u0304\u0306", "v\u0302", "v\u030c", "ᵥ"],
+    "A": ["Ă", "Ā", "Ā\u0306", "Â", "Ǎ"],
+    "E": ["Ĕ", "Ē", "Ē\u0306", "Ê", "Ě"],
+    "I": ["Ĭ", "Ī", "Ī\u0306", "Î", "Ǐ"],
+    "O": ["Ŏ", "Ō", "Ō\u0306", "Ô", "Ǒ"],
+    "U": ["Ŭ", "Ū", "Ū\u0306", "Û", "Ǔ"],
+    "V": ["V\u0306", "V\u0304", "V\u0304\u0306", "V\u0302", "V\u030c"],
+}
 
 SPECIALS = [
     "ả",
     "ỉ",
     "ủ",
     "ə",
+    "ᵥ",
+    *[char for variants in VOWEL_VARIANTS.values() for char in variants],
+    "√",
+    "⟨",
+    "⟩",
+    "Ŧ",
+    "ŧ",
+    "Ž",
+    "ž",
+    "S\u0300",
+    "s\u0300",
+    "Ø",
+    "ø",
     "ʔ",
     "ʕ",
     "ʾ",
@@ -78,6 +107,9 @@ SPECIALS = [
 ]
 
 MULTI_OUTPUTS = {
+    *(char for variants in VOWEL_VARIANTS.values() for char in variants if len(char) > 1),
+    "S\u0300",
+    "s\u0300",
     "b\u0331",
     "g\u0304",
     "k\u0331",
@@ -105,50 +137,65 @@ COMBINING_LABELS = {
 
 KEY_LABELS = {
     **COMBINING_LABELS,
+    "\t": "Tab",
     "⸢": "⌜",
     "⸣": "⌝",
 }
 
 LONGPRESS = {
-    "K_A": ["ả"],
-    "K_I": ["ỉ"],
-    "K_U": ["ủ"],
-    "K_E": ["ə"],
+    "K_A": ["ả", *VOWEL_VARIANTS["a"]],
+    "K_E": ["ə", *VOWEL_VARIANTS["e"]],
+    "K_I": ["ỉ", *VOWEL_VARIANTS["i"]],
+    "K_O": [*VOWEL_VARIANTS["o"]],
+    "K_U": ["ủ", *VOWEL_VARIANTS["u"]],
+    "K_V": [*VOWEL_VARIANTS["v"]],
     "K_B": ["b\u0331"],
     "K_D": ["ð", "ḏ"],
     "K_G": ["ġ", "ģ", "g\u0304"],
     "K_H": ["ḥ", "ḫ"],
     "K_K": ["k\u0331"],
     "K_P": ["p\u0304"],
-    "K_S": ["ś", "ṣ", "š"],
-    "K_T": ["ṭ", "ṯ", "θ", "ө"],
-    "K_Z": ["ẓ"],
+    "K_S": ["ś", "ṣ", "š", "s\u0300"],
+    "K_T": ["ṭ", "ṯ", "θ", "ө", "ŧ"],
+    "K_Z": ["ẓ", "ž"],
     "U_0294": ["ʾ", "ˀ", "'"],
-    "U_0295": ["ʿ", "ˁ", '"'],
+    "U_0295": ["ʿ", "ˁ", "`"],
+    "U_003C": ["⟨"],
+    "U_003E": ["⟩"],
 }
 
 SHIFT_LONGPRESS = {
+    "U_0041": [*VOWEL_VARIANTS["A"]],
     "U_0042": ["B\u0331"],
+    "U_0045": [*VOWEL_VARIANTS["E"]],
     "U_0044": ["Ð", "Ḏ"],
     "U_0047": ["Ġ", "Ģ", "G\u0304"],
     "U_0048": ["Ḥ", "Ḫ"],
+    "U_0049": [*VOWEL_VARIANTS["I"]],
     "U_004B": ["K\u0331"],
+    "U_004F": [*VOWEL_VARIANTS["O"]],
     "U_0050": ["P\u0304"],
-    "U_0053": ["Ś", "Ṣ", "Š"],
-    "U_0054": ["Ṭ", "Ṯ"],
-    "U_005A": ["Ẓ"],
+    "U_0053": ["Ś", "Ṣ", "Š", "S\u0300"],
+    "U_0054": ["Ṭ", "Ṯ", "Ŧ"],
+    "U_0055": [*VOWEL_VARIANTS["U"]],
+    "U_0056": [*VOWEL_VARIANTS["V"]],
+    "U_005A": ["Ẓ", "Ž"],
+    "U_02BE": ["ʔ", "ˀ", "'"],
+    "U_02BF": ["ʕ", "ˁ", "`"],
+    "U_003C": ["⟨"],
+    "U_003E": ["⟩"],
 }
 
 PHONE_ROWS = [
     [("K_Q", "q"), ("K_W", "w"), ("K_E", "e"), ("K_R", "r"), ("K_T", "t"), ("K_Y", "y"), ("K_U", "u"), ("K_I", "i"), ("K_O", "o"), ("K_P", "p")],
-    [("K_A", "a"), ("K_S", "s"), ("K_D", "d"), ("K_F", "f"), ("K_G", "g"), ("K_H", "h"), ("K_J", "j"), ("K_K", "k"), ("K_L", "l"), ("U_0294", "ʔ")],
+    [("U_E000", "\t"), ("K_A", "a"), ("K_S", "s"), ("K_D", "d"), ("K_F", "f"), ("K_G", "g"), ("K_H", "h"), ("K_J", "j"), ("K_K", "k"), ("K_L", "l"), ("U_0294", "ʔ"), ("U_00F8", "ø"), ("U_221A", "√")],
     [("K_Z", "z"), ("K_X", "x"), ("K_C", "c"), ("K_V", "v"), ("K_B", "b"), ("K_N", "n"), ("K_M", "m"), ("U_0295", "ʕ")],
 ]
 
 SHIFT_ROWS = [
     [("K_Q", "Q"), ("K_W", "W"), ("K_E", "E"), ("K_R", "R"), ("K_T", "T"), ("K_Y", "Y"), ("K_U", "U"), ("K_I", "I"), ("K_O", "O"), ("K_P", "P")],
-    [("K_A", "A"), ("K_S", "S"), ("K_D", "D"), ("K_F", "F"), ("K_G", "G"), ("K_H", "H"), ("K_J", "J"), ("K_K", "K"), ("K_L", "L"), ("U_0294", "ʔ")],
-    [("K_Z", "Z"), ("K_X", "X"), ("K_C", "C"), ("K_V", "V"), ("K_B", "B"), ("K_N", "N"), ("K_M", "M"), ("U_0295", "ʕ")],
+    [("U_E000", "\t"), ("K_A", "A"), ("K_S", "S"), ("K_D", "D"), ("K_F", "F"), ("K_G", "G"), ("K_H", "H"), ("K_J", "J"), ("K_K", "K"), ("K_L", "L"), ("U_02BE", "ʾ"), ("U_00D8", "Ø"), ("U_221A", "√")],
+    [("K_Z", "Z"), ("K_X", "X"), ("K_C", "C"), ("K_V", "V"), ("K_B", "B"), ("K_N", "N"), ("K_M", "M"), ("U_02BF", "ʿ")],
 ]
 
 NUMERIC_ROWS = [
@@ -176,7 +223,11 @@ def unicode_out(char: str) -> str:
 
 CUSTOM_OUTPUTS: dict[str, str] = {}
 CUSTOM_IDS: dict[str, str] = {
-    text: f"U_{0xE100 + index:04X}" for index, text in enumerate(sorted(MULTI_OUTPUTS))
+    **FIXED_CUSTOM_IDS,
+    **{
+        text: f"U_{0xE100 + index:04X}"
+        for index, text in enumerate(sorted(MULTI_OUTPUTS))
+    },
 }
 
 
@@ -187,6 +238,10 @@ def custom_key_id(text: str) -> str:
 
 
 def output_id(text: str) -> str:
+    if text in CUSTOM_IDS:
+        key_id = custom_key_id(text)
+        CUSTOM_OUTPUTS[key_id] = text
+        return key_id
     if len(text) == 1:
         return unicode_id(text)
     key_id = custom_key_id(text)
@@ -247,7 +302,7 @@ def base_layer(layer_id: str, rows: list[list[tuple[str, str]]], *, shifted: boo
             output_key_id = output_id(text) if shifted and len(text) == 1 and text.isalpha() else key_id
             sk_lookup_id = output_key_id if shifted else key_id
             sk = SHIFT_LONGPRESS.get(sk_lookup_id) if shifted else LONGPRESS.get(key_id)
-            keys.append(key_obj(output_key_id, text, hint="" if sk else None, layer="default" if shifted else None, sk=sk))
+            keys.append(key_obj(output_key_id, KEY_LABELS.get(text, text), hint="" if sk else None, layer="default" if shifted else None, sk=sk))
         if row_id == 3:
             keys.append(key_obj("K_BKSP", "*BkSp*", sp=1, width=120))
         elif row_id == 2 and len(pairs) < 10:
@@ -272,7 +327,7 @@ def base_layer(layer_id: str, rows: list[list[tuple[str, str]]], *, shifted: boo
 def numeric_layer() -> dict:
     layout_rows = []
     for row_id, chars in enumerate(NUMERIC_ROWS, start=1):
-        keys = [char_key(ch) for ch in chars]
+        keys = [key_obj(output_id(ch), KEY_LABELS.get(ch, ch), sk=LONGPRESS.get(output_id(ch))) for ch in chars]
         if row_id == 3:
             keys.insert(0, key_obj("K_SYMBOLS", "ABC", sp=1, nextlayer="default", width=120))
             keys.append(key_obj("K_BKSP", "*BkSp*", sp=1, width=120))
@@ -337,8 +392,10 @@ def make_layout() -> dict:
 
 def collect_unicode_keys(layout: dict) -> list[str]:
     chars: set[str] = {ch for ch in SPECIALS if len(ch) == 1}
+    for text, key_id in FIXED_CUSTOM_IDS.items():
+        CUSTOM_OUTPUTS[key_id] = text
     for text in SPECIALS:
-        if len(text) > 1:
+        if text in CUSTOM_IDS or len(text) > 1:
             CUSTOM_OUTPUTS[custom_key_id(text)] = text
 
     def walk(node: object) -> None:
@@ -443,7 +500,7 @@ def write_package_source() -> None:
     <Keyboard>
       <ID>{KEYBOARD_ID}</ID>
       <Languages>
-        <Language ID="en">English</Language>
+        <Language ID="uga">Ugaritic</Language>
       </Languages>
     </Keyboard>
   </Keyboards>
@@ -461,7 +518,7 @@ def write_docs() -> None:
 <h1>Ugaritic Transliteration Keyboard</h1>
 <p>Type normal ASCII on the main keyboard. Shifted letter keys output capital ASCII letters.</p>
 <p>Long-press common base letters for transliteration characters. Shift first, then long-press the capital base letter for capital transliteration characters.</p>
-<p>The main layer includes ʔ and ʕ. Long-press them for related aleph and ayin marks.</p>
+<p>The main layer includes ʔ, ʕ, ø, Tab, and √. Long-press ʔ and ʕ for related aleph and ayin marks.</p>
 <p>Tap <b>123</b> for punctuation and editorial brackets. The bracket keys labeled ⌜ and ⌝ output ⸢ and ⸣.</p>
 <p>Tap <b>diac</b> for combining marks. Combining marks output the mark itself; the dotted circle is shown only as a key label. Tap <b>ABC</b> to return to the main keyboard.</p>
 </body>
@@ -509,9 +566,10 @@ Install it on iPhone by opening the `.kmp` file with the Keyman app, or from Key
 
 ## Layout
 
-- Main layer: normal ASCII letters, plus visible `ʔ` and `ʕ`.
-- Shift layer: capital ASCII letters; shifted `.` outputs `>`.
-- Long-press: transliteration characters, including capital variants from shifted base letters and `ḇ ḡ ḵ p̄` plus `Ḇ Ḡ Ḵ P̄`.
+- Language: Ugaritic (`uga`).
+- Main layer: normal ASCII letters, plus visible `Tab`, `ʔ`, `ʕ`, `ø`, and `√`.
+- Shift layer: capital ASCII letters; shifted `.` outputs `>`, shifted `ʔ` outputs `ʾ`, and shifted `ʕ` outputs `ʿ`.
+- Long-press: transliteration characters, including vowel variants, capital variants from shifted base letters, `v`/`V` placeholder-vowel variants, `ᵥ`, `Ŧ/ŧ`, `Ž/ž`, `S̀/s̀`, bracket variants `⟨` / `⟩`, and `ḇ ḡ ḵ p̄` plus `Ḇ Ḡ Ḵ P̄`.
 - `123`: ASCII numbers, punctuation, and editorial brackets `⸢` / `⸣`.
 - `diac`: combining marks, with an `ABC` key to return to the main layer.
 

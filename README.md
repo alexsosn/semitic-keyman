@@ -26,9 +26,10 @@ Install it on iPhone by opening the `.kmp` file with the Keyman app, or from Key
 
 ## Layout
 
-- Main layer: normal ASCII letters, plus visible `ʔ` and `ʕ`.
-- Shift layer: capital ASCII letters; shifted `.` outputs `>`.
-- Long-press: transliteration characters, including capital variants from shifted base letters and `ḇ ḡ ḵ p̄` plus `Ḇ Ḡ Ḵ P̄`.
+- Language: Ugaritic (`uga`).
+- Main layer: normal ASCII letters, plus visible `Tab`, `ʔ`, `ʕ`, `ø`, and `√`.
+- Shift layer: capital ASCII letters; shifted `.` outputs `>`, shifted `ʔ` outputs `ʾ`, and shifted `ʕ` outputs `ʿ`.
+- Long-press: transliteration characters, including vowel variants, capital variants from shifted base letters, `v`/`V` placeholder-vowel variants, `ᵥ`, `Ŧ/ŧ`, `Ž/ž`, `S̀/s̀`, bracket variants `⟨` / `⟩`, and `ḇ ḡ ḵ p̄` plus `Ḇ Ḡ Ḵ P̄`.
 - `123`: ASCII numbers, punctuation, and editorial brackets `⸢` / `⸣`.
 - `diac`: combining marks, with an `ABC` key to return to the main layer.
 
