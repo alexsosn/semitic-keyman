@@ -38,9 +38,11 @@ var definitions = {
             '𐎝': 'ś',
             '𐎟': '.',
         };
-        return Array.from(term.normalize('NFC'))
+        // Lowercase before mapping so Ả/Ỉ/Ủ reach the ả/ỉ/ủ cases below.
+        return Array.from(term.normalize('NFC').toLowerCase())
             .map(function (c) {
-            switch (CUNEIFORM_TO_DULAT[c] || c) {
+            var mapped = CUNEIFORM_TO_DULAT[c] || c;
+            switch (mapped) {
                 case 'ả':
                     return 'a';
                 case 'ỉ':
@@ -54,7 +56,7 @@ var definitions = {
                 case 'ˁ':
                     return 'ʿ';
                 default:
-                    return (CUNEIFORM_TO_DULAT[c] || c).toLowerCase();
+                    return mapped;
             }
         })
             .join('')

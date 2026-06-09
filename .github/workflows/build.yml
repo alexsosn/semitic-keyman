@@ -1,0 +1,33 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Regenerate keyboard and model sources
+        run: |
+          python3 tools/generate_keyboard.py
+          python3 tools/generate_model.py
+
+      - name: Check generated sources are committed
+        run: git diff --exit-code
+
+      - name: Build packages
+        run: ./build.sh
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: kmp-packages
+          path: build/*.kmp
