@@ -33,21 +33,6 @@ VOWEL_VARIANTS = {
     "V": ["V\u0357", "V\u0306", "V\u0304", "V\u0304\u0306", "V\u0302", "V\u030c"],
 }
 
-NON_PUA_CUSTOM_IDS = {
-    "v\u0357": "T_V_LOW_0357",
-    "v\u0306": "T_V_LOW_0306",
-    "v\u0304": "T_V_LOW_0304",
-    "v\u0304\u0306": "T_V_LOW_0304_0306",
-    "v\u0302": "T_V_LOW_0302",
-    "v\u030c": "T_V_LOW_030C",
-    "V\u0357": "T_V_CAP_0357",
-    "V\u0306": "T_V_CAP_0306",
-    "V\u0304": "T_V_CAP_0304",
-    "V\u0304\u0306": "T_V_CAP_0304_0306",
-    "V\u0302": "T_V_CAP_0302",
-    "V\u030c": "T_V_CAP_030C",
-}
-
 CUNEIFORM_BY_TRANSLIT = {
     "ả": "𐎀",
     "b": "𐎁",
@@ -184,20 +169,6 @@ SPECIALS = [
     "P\u0304",
 ]
 
-MULTI_OUTPUTS = {
-    *(char for variants in VOWEL_VARIANTS.values() for char in variants if len(char) > 1),
-    "S\u0300",
-    "s\u0300",
-    "b\u0331",
-    "g\u0304",
-    "k\u0331",
-    "p\u0304",
-    "B\u0331",
-    "G\u0304",
-    "K\u0331",
-    "P\u0304",
-}
-
 COMBINING_LABELS = {
     "\u0357": "◌͗",
     "\u0351": "◌͑",
@@ -311,19 +282,16 @@ def unicode_id(char: str) -> str:
     return f"U_{ord(char):04X}"
 
 
+def unicode_sequence_id(text: str) -> str:
+    return "U_" + "_".join(f"{ord(char):04X}" for char in text)
+
+
 def unicode_out(char: str) -> str:
     return f"U+{ord(char):04X}"
 
 
 CUSTOM_OUTPUTS: dict[str, str] = {}
-CUSTOM_IDS: dict[str, str] = {
-    **FIXED_CUSTOM_IDS,
-    **{
-        text: f"U_{0xE100 + index:04X}"
-        for index, text in enumerate(sorted(MULTI_OUTPUTS))
-    },
-    **NON_PUA_CUSTOM_IDS,
-}
+CUSTOM_IDS: dict[str, str] = FIXED_CUSTOM_IDS.copy()
 
 
 def custom_key_id(text: str) -> str:
@@ -339,9 +307,7 @@ def output_id(text: str) -> str:
         return key_id
     if len(text) == 1:
         return unicode_id(text)
-    key_id = custom_key_id(text)
-    CUSTOM_OUTPUTS[key_id] = text
-    return key_id
+    return unicode_sequence_id(text)
 
 
 def output_codepoints(text: str) -> str:
@@ -411,7 +377,13 @@ def base_layer(layer_id: str, rows: list[list[tuple[str, str]]], *, shifted: boo
                 key_obj("K_NUMLOCK", "123", sp=1, nextlayer="numeric", width=140),
                 key_obj("K_LOPT", "*Menu*", sp=1, width=120),
                 key_obj("K_SPACE", "", width=520),
-                char_key(">" if shifted else ".", width=100, layer="default" if shifted else None),
+                key_obj(
+                    output_id(">" if shifted else "."),
+                    ">" if shifted else ".",
+                    width=100,
+                    layer="default" if shifted else None,
+                    sk=(SHIFT_LONGPRESS if shifted else LONGPRESS).get(output_id(">" if shifted else ".")),
+                ),
                 key_obj("K_ENTER", "*Enter*", sp=1, width=140),
             ],
         )
@@ -489,15 +461,15 @@ def collect_unicode_keys(layout: dict) -> list[str]:
     chars: set[str] = {ch for ch in SPECIALS if len(ch) == 1}
     for text, key_id in FIXED_CUSTOM_IDS.items():
         CUSTOM_OUTPUTS[key_id] = text
-    for text in SPECIALS:
-        if text in CUSTOM_IDS or len(text) > 1:
-            CUSTOM_OUTPUTS[custom_key_id(text)] = text
 
     def walk(node: object) -> None:
         if isinstance(node, dict):
             key_id = node.get("id")
             if isinstance(key_id, str) and key_id.startswith("U_"):
-                codepoint = int(key_id[2:], 16)
+                codepoints = key_id[2:].split("_")
+                if len(codepoints) > 1:
+                    return
+                codepoint = int(codepoints[0], 16)
                 if 0xE000 <= codepoint <= 0xF8FF:
                     return
                 chars.add(chr(codepoint))
@@ -531,7 +503,7 @@ def write_keyboard_source(layout: dict) -> None:
     ]
     kmn = "\n".join(
         [
-            f"store(&VERSION) '10.0'",
+            f"store(&VERSION) '15.0'",
             f"store(&NAME) '{KEYBOARD_NAME}'",
             "store(&COPYRIGHT) 'MIT'",
             "store(&MESSAGE) 'ASCII keyboard with Ugaritic transliteration long-press characters.'",
