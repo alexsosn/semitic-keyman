@@ -5,3 +5,4 @@
 # Node package manager cache/dependencies if used locally
 node_modules/
 .npm/
+__pycache__/

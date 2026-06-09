@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 from typing import Iterable
 
+from ugaritic_map import DULAT_TO_CUNEIFORM
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "source"
@@ -33,39 +35,7 @@ VOWEL_VARIANTS = {
     "V": ["V\u0357", "V\u0306", "V\u0304", "V\u0304\u0306", "V\u0302", "V\u030c"],
 }
 
-CUNEIFORM_BY_TRANSLIT = {
-    "ả": "𐎀",
-    "b": "𐎁",
-    "g": "𐎂",
-    "ḫ": "𐎃",
-    "d": "𐎄",
-    "h": "𐎅",
-    "w": "𐎆",
-    "z": "𐎇",
-    "ḥ": "𐎈",
-    "ṭ": "𐎉",
-    "y": "𐎊",
-    "k": "𐎋",
-    "š": "𐎌",
-    "l": "𐎍",
-    "m": "𐎎",
-    "ḏ": "𐎏",
-    "n": "𐎐",
-    "ẓ": "𐎑",
-    "s": "𐎒",
-    "ʕ": "𐎓",
-    "p": "𐎔",
-    "ṣ": "𐎕",
-    "q": "𐎖",
-    "r": "𐎗",
-    "ṯ": "𐎘",
-    "ġ": "𐎙",
-    "t": "𐎚",
-    "ỉ": "𐎛",
-    "ủ": "𐎜",
-    "ś": "𐎝",
-    ".": "𐎟",
-}
+CUNEIFORM_BY_TRANSLIT = DULAT_TO_CUNEIFORM
 
 CUNEIFORM_AFTER = {
     **CUNEIFORM_BY_TRANSLIT,
@@ -604,79 +574,7 @@ def write_docs() -> None:
     (SOURCE / "welcome" / "welcome.htm").write_text(welcome, encoding="utf-8")
 
 
-def write_project_readme() -> None:
-    text = f"""# semitic-keyman
 
-Keyman keyboard source for the **{PACKAGE_NAME}** package for iOS/Android/Web touch keyboards.
-
-The installable iOS package is:
-
-```text
-build/{KEYBOARD_ID}.kmp
-```
-
-## Build
-
-Build with Keyman's compiler. `build.sh` uses a global `kmc` if available and falls back to `npx -y @keymanapp/kmc`.
-
-```sh
-./build.sh
-```
-
-To install `kmc` globally instead:
-
-```sh
-npm install -g @keymanapp/kmc
-```
-
-Install it on iPhone by opening the `.kmp` file with the Keyman app, or from Keyman: Settings → Install From File.
-
-## Layout
-
-- Language: Ugaritic (`uga`).
-- Spacebar label: `Ugaritic - Transliteration`.
-- Main layer: normal ASCII letters, plus visible `Tab`, `ʔ`, `ʕ`, and `ø`.
-- Shift layer: capital ASCII letters; shifted `.` outputs `>`, shifted `ʔ` outputs `ʾ`, and shifted `ʕ` outputs `ʿ`.
-- Long-press: transliteration characters, including vowel variants, capital variants from shifted base letters, `v`/`V` placeholder-vowel variants, `ᵥ`, `Ŧ/ŧ`, `Ž/ž`, `S̀/s̀`, bracket variants `⟨` / `⟩`, and `ḇ ḡ ḵ p̄` plus `Ḇ Ḡ Ḵ P̄`.
-- `123`: ASCII numbers, punctuation, `√`, and editorial brackets `⸢` / `⸣`.
-- `diac`: combining marks, with an `ABC` key to return to the main layer.
-
-The layout requests Calibri first and falls back to the iOS system font stack. Combining-mark keys display a dotted circle, but output only the combining mark. The bracket keys are labeled `⌜` and `⌝` for font compatibility, but output `⸢` and `⸣`.
-"""
-    (ROOT / "README.md").write_text(text, encoding="utf-8")
-
-
-def write_build_script() -> None:
-    script = f"""#!/usr/bin/env bash
-set -euo pipefail
-
-cd "$(dirname "$0")"
-mkdir -p build
-
-if command -v kmc >/dev/null 2>&1; then
-  KMC=(kmc)
-else
-  KMC=(npx -y @keymanapp/kmc)
-fi
-
-"${{KMC[@]}}" build source/{KEYBOARD_ID}.kmn -o build/{KEYBOARD_ID}.js
-"${{KMC[@]}}" build source/{KEYBOARD_ID}.kps -o build/{KEYBOARD_ID}.kmp
-"""
-    path = ROOT / "build.sh"
-    path.write_text(script, encoding="utf-8")
-    path.chmod(0o755)
-
-
-def write_gitignore() -> None:
-    text = """# Local/editor state
-.DS_Store
-*.log
-
-# Node package manager cache/dependencies if used locally
-node_modules/
-.npm/
-"""
-    (ROOT / ".gitignore").write_text(text, encoding="utf-8")
 
 
 def main() -> None:
@@ -690,9 +588,6 @@ def main() -> None:
     write_keyboard_source(layout)
     write_package_source()
     write_docs()
-    write_project_readme()
-    write_build_script()
-    write_gitignore()
 
 
 if __name__ == "__main__":
