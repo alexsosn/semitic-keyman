@@ -40,7 +40,9 @@ The dictionary is a Keyman wordlist lexical model for Ugaritic (`uga`). Its sour
 python3 tools/generate_dictionary.py
 ```
 
-The generated `source/dulat_wordlist.tsv` includes parallel suggestions for DULAT transliteration, UDB-style transliteration, and available cuneiform spellings. This preserves the convention the user is typing: `ảb`, `ab`, and `𐎀𐎁` are separate suggestion rows rather than one normalized output. UDB concordance matching still normalizes DULAT `ả ỉ ủ` to `a i u`, and DULAT `ʔ ʕ` to UDB `ʾ ʿ`, when assigning frequencies.
+The generated `source/dulat_wordlist.tsv` includes parallel suggestions for DULAT transliteration, UDB-style transliteration, and cuneiform spellings. This preserves the convention the user is typing: `ảb`, `ab`, and `𐎀𐎁` are separate suggestion rows rather than one normalized output. UDB concordance matching still normalizes DULAT `ả ỉ ủ` to `a i u`, and DULAT `ʔ ʕ` to UDB `ʾ ʿ`, when assigning frequencies.
+
+UDB concordance words are included even when they are absent from DULAT. The generator adds DULAT-style forms for them and generates cuneiform counterparts from the transliteration map. Generic `ʔ/ʾ` falls back to `𐎀`; explicit aleph vowels still map as `ả/ỉ/ủ` → `𐎀/𐎛/𐎜`.
 
 Root articles such as `/ʔ-b-d/` are not suggested as words, but their DULAT verbal forms are included from the `forms` table.
 

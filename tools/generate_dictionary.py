@@ -34,6 +34,53 @@ DULAT_TO_UDB = str.maketrans(
         "ˁ": "ʿ",
     }
 )
+UDB_TO_DULAT = str.maketrans(
+    {
+        "a": "ả",
+        "i": "ỉ",
+        "u": "ủ",
+        "A": "Ả",
+        "I": "Ỉ",
+        "U": "Ủ",
+        "ʾ": "ʔ",
+        "ʿ": "ʕ",
+    }
+)
+CUNEIFORM_TO_DULAT = {
+    "𐎀": "ả",
+    "𐎁": "b",
+    "𐎂": "g",
+    "𐎃": "ḫ",
+    "𐎄": "d",
+    "𐎅": "h",
+    "𐎆": "w",
+    "𐎇": "z",
+    "𐎈": "ḥ",
+    "𐎉": "ṭ",
+    "𐎊": "y",
+    "𐎋": "k",
+    "𐎌": "š",
+    "𐎍": "l",
+    "𐎎": "m",
+    "𐎏": "ḏ",
+    "𐎐": "n",
+    "𐎑": "ẓ",
+    "𐎒": "s",
+    "𐎓": "ʕ",
+    "𐎔": "p",
+    "𐎕": "ṣ",
+    "𐎖": "q",
+    "𐎗": "r",
+    "𐎘": "ṯ",
+    "𐎙": "ġ",
+    "𐎚": "t",
+    "𐎛": "ỉ",
+    "𐎜": "ủ",
+    "𐎝": "ś",
+    "𐎟": ".",
+}
+DULAT_TO_CUNEIFORM = {value: key for key, value in CUNEIFORM_TO_DULAT.items()}
+DULAT_TO_CUNEIFORM.update({"ʔ": "𐎀", "ʾ": "𐎀"})
 
 
 @dataclass
@@ -60,6 +107,24 @@ def udb_variant(value: str) -> str:
     return nfc(value.translate(DULAT_TO_UDB))
 
 
+def dulat_variant(value: str) -> str:
+    return nfc(value.translate(UDB_TO_DULAT))
+
+
+def cuneiform_variant(value: str) -> str | None:
+    dulat = dulat_variant(value)
+    signs: list[str] = []
+    for char in dulat:
+        if unicodedata.category(char) == "Mn":
+            signs.append(char)
+            continue
+        sign = DULAT_TO_CUNEIFORM.get(char)
+        if sign is None:
+            return None
+        signs.append(sign)
+    return "".join(signs)
+
+
 def concordance_key(value: str) -> str:
     decomposed = unicodedata.normalize("NFD", udb_variant(value))
     stripped = "".join(ch for ch in decomposed if ch != "\u0309")
@@ -69,6 +134,8 @@ def concordance_key(value: str) -> str:
 def is_clean_word(value: str) -> bool:
     if not value:
         return False
+    if value == ".":
+        return True
     if any(marker in value for marker in ROOT_OR_FRAGMENT_MARKERS):
         return False
     if not WORD_RE.match(value):
@@ -78,6 +145,13 @@ def is_clean_word(value: str) -> bool:
 
 def clean_editorial_form(value: str) -> str:
     return nfc(value.replace("!", ""))
+
+
+def is_cuneiform_text(value: str) -> bool:
+    return bool(value) and all(
+        "\U00010380" <= char <= "\U0001039f" or unicodedata.category(char) == "Mn"
+        for char in value
+    )
 
 
 def load_frequencies(udb_db: Path, concordance_json: Path) -> dict[str, int]:
@@ -103,6 +177,30 @@ def load_frequencies(udb_db: Path, concordance_json: Path) -> dict[str, int]:
                     int(item.get("occurrences_count") or 0),
                 )
     return frequencies
+
+
+def load_udb_words(udb_db: Path, concordance_json: Path) -> dict[str, int]:
+    words: dict[str, int] = {}
+    if udb_db.exists():
+        with sqlite3.connect(udb_db) as conn:
+            for word, data in conn.execute("select word, data from concordance"):
+                count = 0
+                if data:
+                    try:
+                        count = int(json.loads(data).get("occurrences_count") or 0)
+                    except (TypeError, ValueError, json.JSONDecodeError):
+                        count = 0
+                word = nfc(word)
+                if is_clean_word(word):
+                    words[word] = max(words.get(word, 0), count)
+        return words
+
+    with concordance_json.open(encoding="utf-8") as handle:
+        for item in json.load(handle):
+            word = nfc(item.get("word") or "")
+            if is_clean_word(word):
+                words[word] = max(words.get(word, 0), int(item.get("occurrences_count") or 0))
+    return words
 
 
 def add_candidate(
@@ -190,12 +288,20 @@ def write_wordlist(candidates: dict[str, Candidate], frequencies: dict[str, int]
         count = frequencies.get(candidate.normalized, 0)
         if count <= 0:
             count = 1
+
+        generated_cuneiform = cuneiform_variant(candidate.word)
+        valid_cuneiforms = {cuneiform for cuneiform in candidate.cuneiform if is_cuneiform_text(cuneiform)}
+        if generated_cuneiform:
+            valid_cuneiforms.add(generated_cuneiform)
+        if not valid_cuneiforms:
+            continue
+
         comment_parts = [
             f"norm={candidate.normalized}",
             "sources=" + ",".join(sorted(candidate.sources)),
         ]
-        if candidate.cuneiform:
-            comment_parts.append("ug=" + ",".join(sorted(candidate.cuneiform)))
+        if valid_cuneiforms:
+            comment_parts.append("ug=" + ",".join(sorted(valid_cuneiforms)))
         if candidate.entry_ids:
             entry_ids = ",".join(str(entry_id) for entry_id in sorted(candidate.entry_ids))
             comment_parts.append("entries=" + entry_ids)
@@ -206,14 +312,17 @@ def write_wordlist(candidates: dict[str, Candidate], frequencies: dict[str, int]
         if variant != candidate.word and is_clean_word(variant):
             add_row(rows, variant, count, "variant=udb; " + comment)
 
-        for cuneiform in candidate.cuneiform:
-            if is_clean_word(cuneiform):
-                add_row(rows, cuneiform, count, f"variant=cuneiform; translit={candidate.word}; " + comment)
+        variant = dulat_variant(candidate.word)
+        if variant != candidate.word and is_clean_word(variant):
+            add_row(rows, variant, count, "variant=dulat; " + comment)
+
+        for cuneiform in valid_cuneiforms:
+            add_row(rows, cuneiform, count, f"variant=cuneiform; translit={candidate.word}; " + comment)
 
     sorted_rows = sorted(rows.values(), key=lambda row: (-row.count, row.word))
     with output.open("w", encoding="utf-8", newline="\n") as handle:
         handle.write("# Ugaritic wordlist generated from DULAT with UDB concordance counts.\n")
-        handle.write("# Includes DULAT transliteration, UDB-style transliteration, and available cuneiform variants.\n")
+        handle.write("# Includes DULAT transliteration, UDB-style transliteration, UDB-only words, and cuneiform variants.\n")
         handle.write("# Columns: word<TAB>count<TAB>comment\n")
         for row in sorted_rows:
             comment = " | ".join(sorted(row.comments))
@@ -230,6 +339,9 @@ def main() -> None:
 
     candidates = load_candidates(args.dulat_db)
     frequencies = load_frequencies(args.udb_db, args.concordance_json)
+    for word, count in load_udb_words(args.udb_db, args.concordance_json).items():
+        add_candidate(candidates, word, "udb_concordance")
+        frequencies[concordance_key(word)] = max(frequencies.get(concordance_key(word), 0), count)
     write_wordlist(candidates, frequencies, args.output)
 
     matched = sum(1 for candidate in candidates.values() if frequencies.get(candidate.normalized, 0) > 0)
