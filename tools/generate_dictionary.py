@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Generate the Ugaritic Keyman lexical-model TSV from DULAT and UDB."""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import re
+import sqlite3
+import unicodedata
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+DEFAULT_DULAT_DB = Path("/Users/alexandersosnovschenko/projects/dulat/app/data/dulat_cache.sqlite")
+DEFAULT_UDB_DB = Path("/Users/alexandersosnovschenko/projects/dulat/app/udb/udb_cache.sqlite")
+DEFAULT_CONCORDANCE_JSON = Path("/Users/alexandersosnovschenko/projects/dulat/app/udb/concordance.json")
+DEFAULT_OUTPUT = Path("source/dulat_wordlist.tsv")
+
+ROOT_OR_FRAGMENT_MARKERS = set("/()[]{}<>‹›?=!…—•|-*¨0123456789")
+WORD_RE = re.compile(r"^[^\s\t\r\n.,:;!?/()[\]{}<>]+$")
+
+
+@dataclass
+class Candidate:
+    word: str
+    normalized: str
+    sources: set[str] = field(default_factory=set)
+    entry_ids: set[int] = field(default_factory=set)
+    cuneiform: set[str] = field(default_factory=set)
+
+
+def nfc(value: str) -> str:
+    return unicodedata.normalize("NFC", value.strip())
+
+
+def concordance_key(value: str) -> str:
+    value = nfc(value)
+    value = (
+        value.replace("ʔ", "ʾ")
+        .replace("ʕ", "ʿ")
+        .replace("ˀ", "ʾ")
+        .replace("ˁ", "ʿ")
+    )
+    decomposed = unicodedata.normalize("NFD", value)
+    stripped = "".join(ch for ch in decomposed if ch != "\u0309")
+    return unicodedata.normalize("NFC", stripped.lower())
+
+
+def is_clean_word(value: str) -> bool:
+    if not value:
+        return False
+    if any(marker in value for marker in ROOT_OR_FRAGMENT_MARKERS):
+        return False
+    if not WORD_RE.match(value):
+        return False
+    return any(ch.isalpha() or unicodedata.category(ch).startswith("L") for ch in value)
+
+
+def load_frequencies(udb_db: Path, concordance_json: Path) -> dict[str, int]:
+    frequencies: dict[str, int] = {}
+    if udb_db.exists():
+        with sqlite3.connect(udb_db) as conn:
+            for word, data in conn.execute("select word, data from concordance"):
+                count = 0
+                if data:
+                    try:
+                        count = int(json.loads(data).get("occurrences_count") or 0)
+                    except (TypeError, ValueError, json.JSONDecodeError):
+                        count = 0
+                frequencies[concordance_key(word)] = max(frequencies.get(concordance_key(word), 0), count)
+        return frequencies
+
+    with concordance_json.open(encoding="utf-8") as handle:
+        for item in json.load(handle):
+            word = item.get("word")
+            if word:
+                frequencies[concordance_key(word)] = max(
+                    frequencies.get(concordance_key(word), 0),
+                    int(item.get("occurrences_count") or 0),
+                )
+    return frequencies
+
+
+def add_candidate(
+    candidates: dict[str, Candidate],
+    word: str | None,
+    source: str,
+    entry_id: int | None = None,
+    cuneiform: str | None = None,
+) -> None:
+    if word is None:
+        return
+    word = nfc(word)
+    if not is_clean_word(word):
+        return
+    normalized = concordance_key(word)
+    candidate = candidates.setdefault(word, Candidate(word=word, normalized=normalized))
+    candidate.sources.add(source)
+    if entry_id is not None:
+        candidate.entry_ids.add(entry_id)
+    if cuneiform:
+        cuneiform = nfc(cuneiform)
+        if cuneiform:
+            candidate.cuneiform.add(cuneiform)
+
+
+def load_candidates(dulat_db: Path) -> dict[str, Candidate]:
+    candidates: dict[str, Candidate] = {}
+    lemma_cuneiform: dict[tuple[int, str], set[str]] = collections.defaultdict(set)
+    entry_cuneiform: dict[int, set[str]] = collections.defaultdict(set)
+
+    with sqlite3.connect(dulat_db) as conn:
+        for entry_id, translit, ug in conn.execute(
+            "select entry_id, translit, ug from lemmas where translit is not null"
+        ):
+            add_candidate(candidates, translit, "lemma", entry_id, ug)
+            if translit and ug:
+                key = (entry_id, concordance_key(translit))
+                lemma_cuneiform[key].add(nfc(ug))
+                entry_cuneiform[entry_id].add(nfc(ug))
+
+        lemma_forms_by_entry: dict[int, list[str]] = collections.defaultdict(list)
+        for entry_id, kind, value in conn.execute(
+            "select entry_id, kind, value from lemma_forms where value is not null"
+        ):
+            if kind == "translit":
+                lemma_forms_by_entry[entry_id].append(value)
+                add_candidate(candidates, value, "lemma_form", entry_id)
+            elif kind == "ug":
+                entry_cuneiform[entry_id].add(nfc(value))
+
+        for entry_id, values in lemma_forms_by_entry.items():
+            for value in values:
+                key = concordance_key(value)
+                candidate = candidates.get(nfc(value))
+                if candidate:
+                    candidate.cuneiform.update(lemma_cuneiform.get((entry_id, key), set()))
+                    if not candidate.cuneiform:
+                        candidate.cuneiform.update(entry_cuneiform.get(entry_id, set()))
+
+        for entry_id, text in conn.execute("select entry_id, text from forms where text is not null"):
+            add_candidate(candidates, text, "form", entry_id)
+            candidate = candidates.get(nfc(text))
+            if candidate:
+                candidate.cuneiform.update(lemma_cuneiform.get((entry_id, candidate.normalized), set()))
+
+        for entry_id, lemma in conn.execute("select entry_id, lemma from entries where lemma is not null"):
+            add_candidate(candidates, lemma, "entry", entry_id)
+
+    return candidates
+
+
+def write_wordlist(candidates: dict[str, Candidate], frequencies: dict[str, int], output: Path) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for candidate in candidates.values():
+        count = frequencies.get(candidate.normalized, 0)
+        if count <= 0:
+            count = 1
+        comment_parts = [
+            f"norm={candidate.normalized}",
+            "sources=" + ",".join(sorted(candidate.sources)),
+        ]
+        if candidate.cuneiform:
+            comment_parts.append("ug=" + ",".join(sorted(candidate.cuneiform)))
+        if candidate.entry_ids:
+            entry_ids = ",".join(str(entry_id) for entry_id in sorted(candidate.entry_ids))
+            comment_parts.append("entries=" + entry_ids)
+        rows.append((candidate.word, count, "; ".join(comment_parts)))
+
+    rows.sort(key=lambda row: (-row[1], row[0]))
+    with output.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write("# Ugaritic transliteration wordlist generated from DULAT with UDB concordance counts.\n")
+        handle.write("# Columns: word<TAB>count<TAB>comment\n")
+        for word, count, comment in rows:
+            handle.write(f"{word}\t{count}\t{comment}\n")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dulat-db", type=Path, default=DEFAULT_DULAT_DB)
+    parser.add_argument("--udb-db", type=Path, default=DEFAULT_UDB_DB)
+    parser.add_argument("--concordance-json", type=Path, default=DEFAULT_CONCORDANCE_JSON)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args = parser.parse_args()
+
+    candidates = load_candidates(args.dulat_db)
+    frequencies = load_frequencies(args.udb_db, args.concordance_json)
+    write_wordlist(candidates, frequencies, args.output)
+
+    matched = sum(1 for candidate in candidates.values() if frequencies.get(candidate.normalized, 0) > 0)
+    print(f"wrote {len(candidates)} entries to {args.output}")
+    print(f"matched {matched} entries to UDB concordance counts")
+
+
+if __name__ == "__main__":
+    main()

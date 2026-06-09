@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package>
+  <System>
+    <FileVersion>7.0</FileVersion>
+  </System>
+  <Options>
+    <ReadMeFile>model_readme.htm</ReadMeFile>
+    <WelcomeFile>model_welcome/welcome.htm</WelcomeFile>
+  </Options>
+  <Info>
+    <Name URL="">Ugaritic DULAT Dictionary</Name>
+    <Copyright URL="">MIT</Copyright>
+    <Author URL="">Ugaritic transliteration project</Author>
+    <Version URL="">1.0.0</Version>
+    <Description URL="">Ugaritic transliteration predictive text dictionary generated from DULAT and UDB concordance data.</Description>
+  </Info>
+  <Files>
+    <File>
+      <Name>../build/dulat.uga.wordlist.model.js</Name>
+      <Description>Ugaritic DULAT lexical model</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.model.js</FileType>
+    </File>
+    <File>
+      <Name>model_readme.htm</Name>
+      <Description>Readme</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.htm</FileType>
+    </File>
+    <File>
+      <Name>model_welcome/welcome.htm</Name>
+      <Description>Welcome</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.htm</FileType>
+    </File>
+  </Files>
+  <LexicalModels>
+    <LexicalModel>
+      <ID>dulat.uga.wordlist</ID>
+      <Languages>
+        <Language ID="uga">Ugaritic</Language>
+      </Languages>
+    </LexicalModel>
+  </LexicalModels>
+  <Strings/>
+</Package>

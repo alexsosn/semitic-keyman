@@ -2,10 +2,16 @@
 
 Keyman keyboard source for the **Ugaritic Transliteration Keyboard** package for iOS/Android/Web touch keyboards.
 
-The installable iOS package is:
+The installable iOS keyboard package is:
 
 ```text
 build/ugaritic_translit.kmp
+```
+
+The optional predictive-text dictionary package is:
+
+```text
+build/dulat.uga.wordlist.model.kmp
 ```
 
 ## Build
@@ -23,6 +29,18 @@ npm install -g @keymanapp/kmc
 ```
 
 Install it on iPhone by opening the `.kmp` file with the Keyman app, or from Keyman: Settings → Install From File.
+
+Install both `.kmp` files to use the keyboard together with the DULAT autocomplete dictionary.
+
+## Dictionary
+
+The dictionary is a Keyman wordlist lexical model for Ugaritic (`uga`). Its source TSV is generated from DULAT lemmas and forms, with UDB concordance counts used as frequencies:
+
+```sh
+python3 tools/generate_dictionary.py
+```
+
+The generated `source/dulat_wordlist.tsv` keeps cuneiform transliterations in the ignored comment column so the autocomplete entries can be audited without suggesting cuneiform as typed words. The generator normalizes DULAT `ả ỉ ủ` to UDB `a i u`, and DULAT `ʔ ʕ` to UDB `ʾ ʿ`, when matching frequencies.
 
 ## Layout
 
