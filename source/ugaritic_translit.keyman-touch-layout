@@ -190,10 +190,6 @@
             "id": 2,
             "key": [
               {
-                "id": "U_E000",
-                "text": "Tab"
-              },
-              {
                 "id": "K_A",
                 "text": "a",
                 "hint": "",
@@ -341,10 +337,6 @@
               {
                 "id": "U_00F8",
                 "text": "ø"
-              },
-              {
-                "id": "U_221A",
-                "text": "√"
               }
             ]
           },
@@ -670,11 +662,6 @@
             "id": 2,
             "key": [
               {
-                "id": "U_E000",
-                "text": "Tab",
-                "layer": "default"
-              },
-              {
                 "id": "U_0041",
                 "text": "A",
                 "hint": "",
@@ -828,11 +815,6 @@
               {
                 "id": "U_00D8",
                 "text": "Ø",
-                "layer": "default"
-              },
-              {
-                "id": "U_221A",
-                "text": "√",
                 "layer": "default"
               }
             ]
@@ -1033,18 +1015,16 @@
               {
                 "id": "U_0030",
                 "text": "0"
-              },
-              {
-                "id": "T_numeric_1_spacer",
-                "text": "",
-                "width": 10,
-                "sp": 10
               }
             ]
           },
           {
             "id": 2,
             "key": [
+              {
+                "id": "U_E000",
+                "text": "Tab"
+              },
               {
                 "id": "U_0040",
                 "text": "@"
@@ -1082,10 +1062,8 @@
                 "text": "/"
               },
               {
-                "id": "T_numeric_2_spacer",
-                "text": "",
-                "width": 10,
-                "sp": 10
+                "id": "U_221A",
+                "text": "√"
               }
             ]
           },
@@ -1193,12 +1171,6 @@
                     "id": "U_27E9"
                   }
                 ]
-              },
-              {
-                "id": "T_numeric_4_spacer",
-                "text": "",
-                "width": 10,
-                "sp": 10
               }
             ]
           },
@@ -1537,10 +1509,6 @@
             "id": 2,
             "key": [
               {
-                "id": "U_E000",
-                "text": "Tab"
-              },
-              {
                 "id": "K_A",
                 "text": "a",
                 "hint": "",
@@ -1688,10 +1656,6 @@
               {
                 "id": "U_00F8",
                 "text": "ø"
-              },
-              {
-                "id": "U_221A",
-                "text": "√"
               }
             ]
           },
@@ -2017,11 +1981,6 @@
             "id": 2,
             "key": [
               {
-                "id": "U_E000",
-                "text": "Tab",
-                "layer": "default"
-              },
-              {
                 "id": "U_0041",
                 "text": "A",
                 "hint": "",
@@ -2175,11 +2134,6 @@
               {
                 "id": "U_00D8",
                 "text": "Ø",
-                "layer": "default"
-              },
-              {
-                "id": "U_221A",
-                "text": "√",
                 "layer": "default"
               }
             ]
@@ -2380,18 +2334,16 @@
               {
                 "id": "U_0030",
                 "text": "0"
-              },
-              {
-                "id": "T_numeric_1_spacer",
-                "text": "",
-                "width": 10,
-                "sp": 10
               }
             ]
           },
           {
             "id": 2,
             "key": [
+              {
+                "id": "U_E000",
+                "text": "Tab"
+              },
               {
                 "id": "U_0040",
                 "text": "@"
@@ -2429,10 +2381,8 @@
                 "text": "/"
               },
               {
-                "id": "T_numeric_2_spacer",
-                "text": "",
-                "width": 10,
-                "sp": 10
+                "id": "U_221A",
+                "text": "√"
               }
             ]
           },
@@ -2540,12 +2490,6 @@
                     "id": "U_27E9"
                   }
                 ]
-              },
-              {
-                "id": "T_numeric_4_spacer",
-                "text": "",
-                "width": 10,
-                "sp": 10
               }
             ]
           },

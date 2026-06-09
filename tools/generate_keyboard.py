@@ -188,19 +188,19 @@ SHIFT_LONGPRESS = {
 
 PHONE_ROWS = [
     [("K_Q", "q"), ("K_W", "w"), ("K_E", "e"), ("K_R", "r"), ("K_T", "t"), ("K_Y", "y"), ("K_U", "u"), ("K_I", "i"), ("K_O", "o"), ("K_P", "p")],
-    [("U_E000", "\t"), ("K_A", "a"), ("K_S", "s"), ("K_D", "d"), ("K_F", "f"), ("K_G", "g"), ("K_H", "h"), ("K_J", "j"), ("K_K", "k"), ("K_L", "l"), ("U_0294", "ʔ"), ("U_00F8", "ø"), ("U_221A", "√")],
+    [("K_A", "a"), ("K_S", "s"), ("K_D", "d"), ("K_F", "f"), ("K_G", "g"), ("K_H", "h"), ("K_J", "j"), ("K_K", "k"), ("K_L", "l"), ("U_0294", "ʔ"), ("U_00F8", "ø")],
     [("K_Z", "z"), ("K_X", "x"), ("K_C", "c"), ("K_V", "v"), ("K_B", "b"), ("K_N", "n"), ("K_M", "m"), ("U_0295", "ʕ")],
 ]
 
 SHIFT_ROWS = [
     [("K_Q", "Q"), ("K_W", "W"), ("K_E", "E"), ("K_R", "R"), ("K_T", "T"), ("K_Y", "Y"), ("K_U", "U"), ("K_I", "I"), ("K_O", "O"), ("K_P", "P")],
-    [("U_E000", "\t"), ("K_A", "A"), ("K_S", "S"), ("K_D", "D"), ("K_F", "F"), ("K_G", "G"), ("K_H", "H"), ("K_J", "J"), ("K_K", "K"), ("K_L", "L"), ("U_02BE", "ʾ"), ("U_00D8", "Ø"), ("U_221A", "√")],
+    [("K_A", "A"), ("K_S", "S"), ("K_D", "D"), ("K_F", "F"), ("K_G", "G"), ("K_H", "H"), ("K_J", "J"), ("K_K", "K"), ("K_L", "L"), ("U_02BE", "ʾ"), ("U_00D8", "Ø")],
     [("K_Z", "Z"), ("K_X", "X"), ("K_C", "C"), ("K_V", "V"), ("K_B", "B"), ("K_N", "N"), ("K_M", "M"), ("U_02BF", "ʿ")],
 ]
 
 NUMERIC_ROWS = [
     list("1234567890"),
-    list("@#$%&+-*/"),
+    ["\t", *list("@#$%&+-*/"), "√"],
     ["(", ")", "[", "]", "{", "}", "⸢", "⸣"],
     [".", ",", ":", ";", "!", "?", "=", "_", "<", ">"],
 ]
@@ -331,7 +331,7 @@ def numeric_layer() -> dict:
         if row_id == 3:
             keys.insert(0, key_obj("K_SYMBOLS", "ABC", sp=1, nextlayer="default", width=120))
             keys.append(key_obj("K_BKSP", "*BkSp*", sp=1, width=120))
-        else:
+        elif len(chars) < 10:
             keys.append(spacer("numeric", row_id))
         layout_rows.append(row(row_id, keys))
     layout_rows.append(
@@ -518,8 +518,8 @@ def write_docs() -> None:
 <h1>Ugaritic Transliteration Keyboard</h1>
 <p>Type normal ASCII on the main keyboard. Shifted letter keys output capital ASCII letters.</p>
 <p>Long-press common base letters for transliteration characters. Shift first, then long-press the capital base letter for capital transliteration characters.</p>
-<p>The main layer includes ʔ, ʕ, ø, Tab, and √. Long-press ʔ and ʕ for related aleph and ayin marks.</p>
-<p>Tap <b>123</b> for punctuation and editorial brackets. The bracket keys labeled ⌜ and ⌝ output ⸢ and ⸣.</p>
+<p>The main layer includes ʔ, ʕ, and ø. Long-press ʔ and ʕ for related aleph and ayin marks.</p>
+<p>Tap <b>123</b> for punctuation, Tab, √, and editorial brackets. The bracket keys labeled ⌜ and ⌝ output ⸢ and ⸣.</p>
 <p>Tap <b>diac</b> for combining marks. Combining marks output the mark itself; the dotted circle is shown only as a key label. Tap <b>ABC</b> to return to the main keyboard.</p>
 </body>
 </html>
@@ -567,10 +567,10 @@ Install it on iPhone by opening the `.kmp` file with the Keyman app, or from Key
 ## Layout
 
 - Language: Ugaritic (`uga`).
-- Main layer: normal ASCII letters, plus visible `Tab`, `ʔ`, `ʕ`, `ø`, and `√`.
+- Main layer: normal ASCII letters, plus visible `ʔ`, `ʕ`, and `ø`.
 - Shift layer: capital ASCII letters; shifted `.` outputs `>`, shifted `ʔ` outputs `ʾ`, and shifted `ʕ` outputs `ʿ`.
 - Long-press: transliteration characters, including vowel variants, capital variants from shifted base letters, `v`/`V` placeholder-vowel variants, `ᵥ`, `Ŧ/ŧ`, `Ž/ž`, `S̀/s̀`, bracket variants `⟨` / `⟩`, and `ḇ ḡ ḵ p̄` plus `Ḇ Ḡ Ḵ P̄`.
-- `123`: ASCII numbers, punctuation, and editorial brackets `⸢` / `⸣`.
+- `123`: ASCII numbers, punctuation, `Tab`, `√`, and editorial brackets `⸢` / `⸣`.
 - `diac`: combining marks, with an `ABC` key to return to the main layer.
 
 The layout requests Calibri first and falls back to the iOS system font stack. Combining-mark keys display a dotted circle, but output only the combining mark. The bracket keys are labeled `⌜` and `⌝` for font compatibility, but output `⸢` and `⸣`.
