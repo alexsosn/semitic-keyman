@@ -139,19 +139,21 @@ SPECIALS = [
     "P\u0304",
 ]
 
+# Labels use "a" as the base letter because Android renders the dotted
+# circle (U+25CC) as a crossed box; the keys still output only the diacritic.
 COMBINING_LABELS = {
-    "\u0357": "◌͗",
-    "\u0351": "◌͑",
-    "\u0300": "◌̀",
-    "\u0301": "◌́",
-    "\u0304": "◌̄",
-    "\u0302": "◌̂",
-    "\u030c": "◌̌",
-    "\u0306": "◌̆",
-    "\u030a": "◌̊",
-    "\u0323": "◌̣",
-    "\u0331": "◌̱",
-    "\u032e": "◌̮",
+    "\u0357": "a\u0357",
+    "\u0351": "a\u0351",
+    "\u0300": "a\u0300",
+    "\u0301": "a\u0301",
+    "\u0304": "a\u0304",
+    "\u0302": "a\u0302",
+    "\u030c": "a\u030c",
+    "\u0306": "a\u0306",
+    "\u030a": "a\u030a",
+    "\u0323": "a\u0323",
+    "\u0331": "a\u0331",
+    "\u032e": "a\u032e",
 }
 
 KEY_LABELS = {
@@ -164,13 +166,13 @@ KEY_LABELS = {
 LONGPRESS = {
     "K_Q": with_cuneiform([], base="q"),
     "K_W": with_cuneiform([], base="w"),
-    "K_A": with_cuneiform(["ả", *VOWEL_VARIANTS["a"]]),
+    "K_A": with_cuneiform(["a\u0357", "ả", *VOWEL_VARIANTS["a"]]),
     "K_E": ["ə", *VOWEL_VARIANTS["e"]],
     "K_R": with_cuneiform([], base="r"),
     "K_Y": with_cuneiform([], base="y"),
-    "K_I": with_cuneiform(["ỉ", *VOWEL_VARIANTS["i"]]),
+    "K_I": with_cuneiform(["i\u0357", "ỉ", *VOWEL_VARIANTS["i"]]),
     "K_O": [*VOWEL_VARIANTS["o"]],
-    "K_U": with_cuneiform(["ủ", *VOWEL_VARIANTS["u"]]),
+    "K_U": with_cuneiform(["u\u0357", "ủ", *VOWEL_VARIANTS["u"]]),
     "K_V": [*VOWEL_VARIANTS["v"]],
     "K_B": with_cuneiform(["b\u0331"], base="b"),
     "K_D": with_cuneiform(["ḏ", "ð"], base="d"),
@@ -192,13 +194,13 @@ LONGPRESS = {
 }
 
 SHIFT_LONGPRESS = {
-    "U_0041": ["𐎀", *VOWEL_VARIANTS["A"]],
+    "U_0041": ["A\u0357", "Ả", "𐎀", *VOWEL_VARIANTS["A"]],
     "U_0042": with_cuneiform(["B\u0331"], base="b"),
     "U_0045": [*VOWEL_VARIANTS["E"]],
     "U_0044": with_cuneiform(["Ḏ", "Ð"], base="d"),
     "U_0047": with_cuneiform(["Ġ", "Ģ", "G\u0304"], base="g"),
     "U_0048": with_cuneiform(["Ḥ", "Ḫ"], base="h"),
-    "U_0049": ["𐎛", *VOWEL_VARIANTS["I"]],
+    "U_0049": ["I\u0357", "Ỉ", "𐎛", *VOWEL_VARIANTS["I"]],
     "U_004B": with_cuneiform(["K\u0331"], base="k"),
     "U_004C": with_cuneiform([], base="l"),
     "U_004D": with_cuneiform([], base="m"),
@@ -209,7 +211,7 @@ SHIFT_LONGPRESS = {
     "U_0052": with_cuneiform([], base="r"),
     "U_0053": with_cuneiform(["Ś", "Ṣ", "Š", "S\u0300"], base="s"),
     "U_0054": with_cuneiform(["Ṭ", "Ṯ", "Ŧ"], base="t"),
-    "U_0055": ["𐎜", *VOWEL_VARIANTS["U"]],
+    "U_0055": ["U\u0357", "Ủ", "𐎜", *VOWEL_VARIANTS["U"]],
     "U_0056": [*VOWEL_VARIANTS["V"]],
     "U_0057": with_cuneiform([], base="w"),
     "U_0059": with_cuneiform([], base="y"),
