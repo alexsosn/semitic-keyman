@@ -66,7 +66,7 @@ These iOS screenshots show the installed keyboard in Keyman and the main long-pr
 
 | View | Screenshot |
 | --- | --- |
-| Autocomplete can surface transliteration and cuneiform suggestions. Писать сообщения Ваалу еще никогда не было так просто. | ![Autocomplete suggestions with Ugaritic cuneiform](docs/screenshots/autocomplete-cuneiform-suggestions.jpg) |
+| Autocomplete can surface transliteration and cuneiform suggestions. | ![Autocomplete suggestions with Ugaritic cuneiform](docs/screenshots/autocomplete-cuneiform-suggestions.jpg) |
 | Main ABC layer with cuneiform and transliteration variants under `h`. | ![ABC layer h long-press variants](docs/screenshots/abc-h-longpress.jpg) |
 | `v` long-press variants, including vowel-placeholder diacritics and subscript `ᵥ`. | ![ABC layer v long-press variants](docs/screenshots/abc-v-longpress.jpg) |
 | `ʕ` long-press variants on the main ABC layer. | ![ABC layer ayin long-press variants](docs/screenshots/abc-ayin-longpress.jpg) |
