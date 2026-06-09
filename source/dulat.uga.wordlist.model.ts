@@ -12,7 +12,60 @@ const source: LexicalModelSource = {
   sources: ['dulat_wordlist.tsv'],
   languageUsesCasing: false,
   searchTermToKey: function(term) {
-    return term.toLowerCase().normalize('NFC');
+    const CUNEIFORM_TO_DULAT: {[key: string]: string} = {
+      '𐎀': 'ả',
+      '𐎁': 'b',
+      '𐎂': 'g',
+      '𐎃': 'ḫ',
+      '𐎄': 'd',
+      '𐎅': 'h',
+      '𐎆': 'w',
+      '𐎇': 'z',
+      '𐎈': 'ḥ',
+      '𐎉': 'ṭ',
+      '𐎊': 'y',
+      '𐎋': 'k',
+      '𐎌': 'š',
+      '𐎍': 'l',
+      '𐎎': 'm',
+      '𐎏': 'ḏ',
+      '𐎐': 'n',
+      '𐎑': 'ẓ',
+      '𐎒': 's',
+      '𐎓': 'ʕ',
+      '𐎔': 'p',
+      '𐎕': 'ṣ',
+      '𐎖': 'q',
+      '𐎗': 'r',
+      '𐎘': 'ṯ',
+      '𐎙': 'ġ',
+      '𐎚': 't',
+      '𐎛': 'ỉ',
+      '𐎜': 'ủ',
+      '𐎝': 'ś',
+      '𐎟': '.',
+    };
+    return Array.from(term.normalize('NFC'))
+      .map(function(c) {
+        switch(CUNEIFORM_TO_DULAT[c] || c) {
+          case 'ả':
+            return 'a';
+          case 'ỉ':
+            return 'i';
+          case 'ủ':
+            return 'u';
+          case 'ʔ':
+          case 'ˀ':
+            return 'ʾ';
+          case 'ʕ':
+          case 'ˁ':
+            return 'ʿ';
+          default:
+            return (CUNEIFORM_TO_DULAT[c] || c).toLowerCase();
+        }
+      })
+      .join('')
+      .normalize('NFC');
   },
 };
 

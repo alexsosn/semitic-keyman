@@ -44,6 +44,8 @@ The generated `source/dulat_wordlist.tsv` includes parallel suggestions for DULA
 
 UDB concordance words are included even when they are absent from DULAT. The generator adds DULAT-style forms for them and generates cuneiform counterparts from the transliteration map. Generic `ʔ/ʾ` falls back to `𐎀`; explicit aleph vowels still map as `ả/ỉ/ủ` → `𐎀/𐎛/𐎜`.
 
+Dictionary lookup normalizes DULAT transliteration, UDB-style transliteration, and cuneiform to the same search key, so typing transliteration can surface both transliteration and cuneiform suggestions. If a DULAT form is absent from UDB concordance, its frequency is taken from the number of DULAT attestations for its entry.
+
 Root articles such as `/ʔ-b-d/` are not suggested as words, but their DULAT verbal forms are included from the `forms` table.
 
 ## Layout

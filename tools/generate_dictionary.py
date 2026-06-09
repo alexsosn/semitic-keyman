@@ -275,17 +275,34 @@ def load_candidates(dulat_db: Path) -> dict[str, Candidate]:
     return candidates
 
 
+def load_attestation_counts(dulat_db: Path) -> dict[int, int]:
+    counts: dict[int, int] = {}
+    with sqlite3.connect(dulat_db) as conn:
+        for entry_id, count in conn.execute(
+            "select entry_id, count(*) from attestations group by entry_id"
+        ):
+            counts[entry_id] = count
+    return counts
+
+
 def add_row(rows: dict[str, Row], word: str, count: int, comment: str) -> None:
     row = rows.setdefault(word, Row(word=word))
     row.count = max(row.count, count)
     row.comments.add(comment)
 
 
-def write_wordlist(candidates: dict[str, Candidate], frequencies: dict[str, int], output: Path) -> None:
+def write_wordlist(
+    candidates: dict[str, Candidate],
+    frequencies: dict[str, int],
+    attestation_counts: dict[int, int],
+    output: Path,
+) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     rows: dict[str, Row] = {}
     for candidate in candidates.values():
         count = frequencies.get(candidate.normalized, 0)
+        if count <= 0:
+            count = sum(attestation_counts.get(entry_id, 0) for entry_id in candidate.entry_ids)
         if count <= 0:
             count = 1
 
@@ -339,10 +356,11 @@ def main() -> None:
 
     candidates = load_candidates(args.dulat_db)
     frequencies = load_frequencies(args.udb_db, args.concordance_json)
+    attestation_counts = load_attestation_counts(args.dulat_db)
     for word, count in load_udb_words(args.udb_db, args.concordance_json).items():
         add_candidate(candidates, word, "udb_concordance")
         frequencies[concordance_key(word)] = max(frequencies.get(concordance_key(word), 0), count)
-    write_wordlist(candidates, frequencies, args.output)
+    write_wordlist(candidates, frequencies, attestation_counts, args.output)
 
     matched = sum(1 for candidate in candidates.values() if frequencies.get(candidate.normalized, 0) > 0)
     rows = sum(1 for line in args.output.read_text(encoding="utf-8").splitlines() if line and not line.startswith("#"))
