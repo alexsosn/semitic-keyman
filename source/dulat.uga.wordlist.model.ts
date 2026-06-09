@@ -12,24 +12,7 @@ const source: LexicalModelSource = {
   sources: ['dulat_wordlist.tsv'],
   languageUsesCasing: false,
   searchTermToKey: function(term) {
-    return Array.from(term.normalize('NFD'))
-      .filter(function(c) {
-        return c !== '\u0309';
-      })
-      .map(function(c) {
-        switch(c) {
-          case 'ʔ':
-          case 'ˀ':
-            return 'ʾ';
-          case 'ʕ':
-          case 'ˁ':
-            return 'ʿ';
-          default:
-            return c.toLowerCase();
-        }
-      })
-      .join('')
-      .normalize('NFC');
+    return term.toLowerCase().normalize('NFC');
   },
 };
 
