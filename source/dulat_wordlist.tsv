@@ -1,4 +1,6 @@
 # Ugaritic wordlist generated from DULAT with UDB concordance counts.
+# DULAT © 2015 by Koninklijke Brill nv, Leiden, The Netherlands.
+# UDB © Jesús-Luis Cunchillos, Juan-Pablo Vita, José-Ángel Zamora y Raquel Cervigón.
 # Includes DULAT transliteration, UDB-style transliteration, UDB-only words, and cuneiform variants.
 # Columns: word<TAB>count<TAB>comment
 w	2516	norm=w; sources=entry,form,lemma,lemma_form,udb_concordance; ug=𐎆; entries=4678

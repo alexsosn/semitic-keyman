@@ -12,10 +12,9 @@ import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import ugaritic_map
 
-DEFAULT_DULAT_DB = Path("/Users/alexandersosnovschenko/projects/dulat/app/data/dulat_cache.sqlite")
-DEFAULT_UDB_DB = Path("/Users/alexandersosnovschenko/projects/dulat/app/udb/udb_cache.sqlite")
-DEFAULT_CONCORDANCE_JSON = Path("/Users/alexandersosnovschenko/projects/dulat/app/udb/concordance.json")
+
 DEFAULT_OUTPUT = Path("source/dulat_wordlist.tsv")
 
 ROOT_OR_FRAGMENT_MARKERS = set("/()[]{}<>‹›?=!…—•|-*¨0123456789")
@@ -46,41 +45,7 @@ UDB_TO_DULAT = str.maketrans(
         "ʿ": "ʕ",
     }
 )
-CUNEIFORM_TO_DULAT = {
-    "𐎀": "ả",
-    "𐎁": "b",
-    "𐎂": "g",
-    "𐎃": "ḫ",
-    "𐎄": "d",
-    "𐎅": "h",
-    "𐎆": "w",
-    "𐎇": "z",
-    "𐎈": "ḥ",
-    "𐎉": "ṭ",
-    "𐎊": "y",
-    "𐎋": "k",
-    "𐎌": "š",
-    "𐎍": "l",
-    "𐎎": "m",
-    "𐎏": "ḏ",
-    "𐎐": "n",
-    "𐎑": "ẓ",
-    "𐎒": "s",
-    "𐎓": "ʕ",
-    "𐎔": "p",
-    "𐎕": "ṣ",
-    "𐎖": "q",
-    "𐎗": "r",
-    "𐎘": "ṯ",
-    "𐎙": "ġ",
-    "𐎚": "t",
-    "𐎛": "ỉ",
-    "𐎜": "ủ",
-    "𐎝": "ś",
-    "𐎟": ".",
-}
-DULAT_TO_CUNEIFORM = {value: key for key, value in CUNEIFORM_TO_DULAT.items()}
-DULAT_TO_CUNEIFORM.update({"ʔ": "𐎀", "ʾ": "𐎀"})
+DULAT_TO_CUNEIFORM = {**ugaritic_map.DULAT_TO_CUNEIFORM, "ʔ": "𐎀", "ʾ": "𐎀"}
 
 
 @dataclass
@@ -154,53 +119,40 @@ def is_cuneiform_text(value: str) -> bool:
     )
 
 
-def load_frequencies(udb_db: Path, concordance_json: Path) -> dict[str, int]:
-    frequencies: dict[str, int] = {}
-    if udb_db.exists():
-        with sqlite3.connect(udb_db) as conn:
-            for word, data in conn.execute("select word, data from concordance"):
-                count = 0
-                if data:
-                    try:
-                        count = int(json.loads(data).get("occurrences_count") or 0)
-                    except (TypeError, ValueError, json.JSONDecodeError):
-                        count = 0
-                frequencies[concordance_key(word)] = max(frequencies.get(concordance_key(word), 0), count)
-        return frequencies
-
-    with concordance_json.open(encoding="utf-8") as handle:
-        for item in json.load(handle):
-            word = item.get("word")
-            if word:
-                frequencies[concordance_key(word)] = max(
-                    frequencies.get(concordance_key(word), 0),
-                    int(item.get("occurrences_count") or 0),
-                )
-    return frequencies
+def parse_occurrences_count(data: object) -> int:
+    if not data:
+        return 0
+    try:
+        return int(json.loads(data).get("occurrences_count") or 0)
+    except (TypeError, ValueError, json.JSONDecodeError):
+        return 0
 
 
-def load_udb_words(udb_db: Path, concordance_json: Path) -> dict[str, int]:
+def load_concordance(udb_db: Path | None, concordance_json: Path | None) -> dict[str, int]:
+    """Load raw UDB concordance words (NFC) with occurrence counts."""
     words: dict[str, int] = {}
-    if udb_db.exists():
+
+    def add(word: str | None, count: int) -> None:
+        word = nfc(word or "")
+        if word:
+            words[word] = max(words.get(word, 0), count)
+
+    if udb_db and udb_db.exists():
         with sqlite3.connect(udb_db) as conn:
             for word, data in conn.execute("select word, data from concordance"):
-                count = 0
-                if data:
-                    try:
-                        count = int(json.loads(data).get("occurrences_count") or 0)
-                    except (TypeError, ValueError, json.JSONDecodeError):
-                        count = 0
-                word = nfc(word)
-                if is_clean_word(word):
-                    words[word] = max(words.get(word, 0), count)
+                add(word, parse_occurrences_count(data))
         return words
 
-    with concordance_json.open(encoding="utf-8") as handle:
-        for item in json.load(handle):
-            word = nfc(item.get("word") or "")
-            if is_clean_word(word):
-                words[word] = max(words.get(word, 0), int(item.get("occurrences_count") or 0))
-    return words
+    if concordance_json and concordance_json.exists():
+        with concordance_json.open(encoding="utf-8") as handle:
+            for item in json.load(handle):
+                add(item.get("word"), int(item.get("occurrences_count") or 0))
+        return words
+
+    raise SystemExit(
+        "UDB concordance data not found: pass --udb-db (udb_cache.sqlite) "
+        "or --concordance-json (concordance.json)."
+    )
 
 
 def add_candidate(
@@ -316,9 +268,8 @@ def write_wordlist(
         comment_parts = [
             f"norm={candidate.normalized}",
             "sources=" + ",".join(sorted(candidate.sources)),
+            "ug=" + ",".join(sorted(valid_cuneiforms)),
         ]
-        if valid_cuneiforms:
-            comment_parts.append("ug=" + ",".join(sorted(valid_cuneiforms)))
         if candidate.entry_ids:
             entry_ids = ",".join(str(entry_id) for entry_id in sorted(candidate.entry_ids))
             comment_parts.append("entries=" + entry_ids)
@@ -339,6 +290,8 @@ def write_wordlist(
     sorted_rows = sorted(rows.values(), key=lambda row: (-row.count, row.word))
     with output.open("w", encoding="utf-8", newline="\n") as handle:
         handle.write("# Ugaritic wordlist generated from DULAT with UDB concordance counts.\n")
+        handle.write("# DULAT © 2015 by Koninklijke Brill nv, Leiden, The Netherlands.\n")
+        handle.write("# UDB © Jesús-Luis Cunchillos, Juan-Pablo Vita, José-Ángel Zamora y Raquel Cervigón.\n")
         handle.write("# Includes DULAT transliteration, UDB-style transliteration, UDB-only words, and cuneiform variants.\n")
         handle.write("# Columns: word<TAB>count<TAB>comment\n")
         for row in sorted_rows:
@@ -347,19 +300,25 @@ def write_wordlist(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--dulat-db", type=Path, default=DEFAULT_DULAT_DB)
-    parser.add_argument("--udb-db", type=Path, default=DEFAULT_UDB_DB)
-    parser.add_argument("--concordance-json", type=Path, default=DEFAULT_CONCORDANCE_JSON)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dulat-db", type=Path, required=True, help="path to dulat_cache.sqlite")
+    parser.add_argument("--udb-db", type=Path, help="path to udb_cache.sqlite")
+    parser.add_argument("--concordance-json", type=Path, help="path to concordance.json (fallback when --udb-db is unavailable)")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
 
+    if not args.dulat_db.exists():
+        raise SystemExit(f"DULAT database not found: {args.dulat_db}")
+
     candidates = load_candidates(args.dulat_db)
-    frequencies = load_frequencies(args.udb_db, args.concordance_json)
     attestation_counts = load_attestation_counts(args.dulat_db)
-    for word, count in load_udb_words(args.udb_db, args.concordance_json).items():
-        add_candidate(candidates, word, "udb_concordance")
-        frequencies[concordance_key(word)] = max(frequencies.get(concordance_key(word), 0), count)
+    concordance = load_concordance(args.udb_db, args.concordance_json)
+    frequencies: dict[str, int] = {}
+    for word, count in concordance.items():
+        key = concordance_key(word)
+        frequencies[key] = max(frequencies.get(key, 0), count)
+        if is_clean_word(word):
+            add_candidate(candidates, word, "udb_concordance")
     write_wordlist(candidates, frequencies, attestation_counts, args.output)
 
     matched = sum(1 for candidate in candidates.values() if frequencies.get(candidate.normalized, 0) > 0)
